@@ -126,6 +126,8 @@ All admin copy is in Brazilian Portuguese (pt-BR), matching every other project 
 - **Forms:** react-hook-form + zod (per STACK.md); every form uses a two-column layout on desktop (label above input, full-width below `sm` breakpoint); primary CTA bottom-right, secondary/cancel to its left; unsaved-changes guard on navigation away from product/theme editors given how much can be lost (rich text, image order, variant list).
 - **Destructive actions:** always behind a confirmation dialog (see Copywriting Contract), never a bare inline "delete" click with no confirmation — matches the single-operator context where an accidental click has no second reviewer to catch it.
 - **Theme/banner/home-layout editor specifically:** live preview pane on the right (renders using `store_settings`-driven CSS variables, per Scope Note), editable form on the left (uses this contract's neutral+blue admin styling, not the previewed brand colors).
+- **Visual anchor (added per UI-checker recommendation):** Dashboard — the "Vendas hoje" Display-size (24px/600) metric is the primary focal point, positioned top-left of the metrics row; every other metric card is visually subordinate to it. Produtos/Pedidos/Clientes/Cupons list screens — the primary CTA button in the top bar (e.g., "Novo produto") is the focal point of the page header, using the sole blue-600 accent on that screen.
+- **Icon-only row actions accessibility (added per UI-checker recommendation):** Edit/delete icon buttons in every table (Produtos, Pedidos, Cupons, etc.) carry an `aria-label` matching their action in Portuguese (e.g., `aria-label="Editar produto"`, `aria-label="Excluir produto"`) and a hover tooltip with the same text, since no visible text label is shown next to the icon.
 
 ---
 
