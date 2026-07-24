@@ -32,7 +32,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 Plans:
 - [x] 01-01-PLAN.md — Scaffold Next.js 16 app + author full 13-model Prisma schema + Prisma client singleton
-- [ ] 01-02-PLAN.md — [BLOCKING] Push schema to Supabase Postgres + seed realistic sample data
+- [x] 01-02-PLAN.md — [BLOCKING] Push schema to Supabase Postgres + seed realistic sample data
 - [ ] 01-03-PLAN.md — getStoreSettings() cached-read mechanism + revalidateTag + connection-pool concurrency verification
 
 ### Phase 2: Admin Panel
@@ -87,7 +87,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Schema & Foundation | 1/3 | In Progress|  |
+| 1. Schema & Foundation | 2/3 | In Progress|  |
 | 2. Admin Panel | 0/TBD | Not started | - |
 | 3. Storefront | 0/TBD | Not started | - |
 | 4. Checkout | 0/TBD | Not started | - |

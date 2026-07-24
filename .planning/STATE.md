@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 01-01-PLAN.md
-last_updated: "2026-07-24T19:52:04.919Z"
+stopped_at: Completed 01-02-PLAN.md
+last_updated: "2026-07-24T20:10:04.259Z"
 last_activity: 2026-07-24
 progress:
   total_phases: 4
   completed_phases: 0
   total_plans: 3
-  completed_plans: 1
+  completed_plans: 2
   percent: 0
 ---
 
@@ -26,11 +26,11 @@ See: .planning/PROJECT.md (updated 2026-07-24)
 ## Current Position
 
 Phase: 01 (Schema & Foundation) — EXECUTING
-Plan: 2 of 3
+Plan: 3 of 3
 Status: Ready to execute
 Last activity: 2026-07-24
 
-Progress: [███░░░░░░░] 33%
+Progress: [███████░░░] 67%
 
 ## Performance Metrics
 
@@ -53,6 +53,7 @@ Progress: [███░░░░░░░] 33%
 
 *Updated after each plan completion*
 | Phase 01 P01 | 20min | 3 tasks | 12 files |
+| Phase 01 P02 | 15min | 2 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -66,6 +67,7 @@ Recent decisions affecting current work:
 - Roadmap: `PaymentProvider` interface + mock adapter is built as the first plan of Phase 4, before checkout UI, decoupling payment logic from checkout screens per user's explicit deferral of the real gateway choice.
 - Pending: Auth framework — Better Auth recommended by research over NextAuth (maintenance mode) or hand-rolled JWT; PROJECT.md constraints already reflect Better Auth, confirm before Phase 2 execution.
 - [Phase 01-01]: Prisma 7.9 requires datasource connection config in prisma.config.ts, not schema.prisma; DIRECT_URL used there for CLI/migrate — Upstream Prisma CLI hard-error P1012 on url/directUrl in schema.prisma datasource block
+- [Phase 01-02]: Prisma 7 config-based CLI reads seed command from prisma.config.ts migrations.seed field, not package.json prisma.seed — Task 2 npx prisma db seed failed until migrations.seed was added to prisma.config.ts
 
 ### Pending Todos
 
@@ -86,6 +88,6 @@ Items acknowledged and carried forward from previous milestone close:
 
 ## Session Continuity
 
-Last session: 2026-07-24T19:52:04.897Z
-Stopped at: Completed 01-01-PLAN.md
+Last session: 2026-07-24T20:10:04.230Z
+Stopped at: Completed 01-02-PLAN.md
 Resume file: None
