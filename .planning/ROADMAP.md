@@ -12,7 +12,7 @@ Minha Loja is built in the exact order requested by the user — schema, then ad
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Schema & Foundation** - Data model, migrations, seed data, and the store-settings cache mechanism that everything else builds on.
+- [x] **Phase 1: Schema & Foundation** - Data model, migrations, seed data, and the store-settings cache mechanism that everything else builds on. (completed 2026-07-24)
 - [ ] **Phase 2: Admin Panel** - Dono da loja manages products, catalog, theme/appearance, orders, customers, coupons, shipping, pixels, and dashboard metrics — all without touching code.
 - [ ] **Phase 3: Storefront** - Customer browses a fast, mobile-first store (home, PDP, cart) fully driven by admin-configured data.
 - [ ] **Phase 4: Checkout** - Customer completes a purchase end-to-end (Pix/card) through an own, gateway-agnostic checkout with correct order/payment state.
@@ -33,7 +33,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 Plans:
 - [x] 01-01-PLAN.md — Scaffold Next.js 16 app + author full 13-model Prisma schema + Prisma client singleton
 - [x] 01-02-PLAN.md — [BLOCKING] Push schema to Supabase Postgres + seed realistic sample data
-- [ ] 01-03-PLAN.md — getStoreSettings() cached-read mechanism + revalidateTag + connection-pool concurrency verification
+- [x] 01-03-PLAN.md — getStoreSettings() cached-read mechanism + revalidateTag + connection-pool concurrency verification
 
 ### Phase 2: Admin Panel
 **Goal**: Dono da loja can log in and fully manage the store — products, catalog, appearance, orders, customers, coupons, shipping, pixels, and metrics — with every change reflected without a deploy.
@@ -87,7 +87,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Schema & Foundation | 2/3 | In Progress|  |
+| 1. Schema & Foundation | 3/3 | Complete   | 2026-07-24 |
 | 2. Admin Panel | 0/TBD | Not started | - |
 | 3. Storefront | 0/TBD | Not started | - |
 | 4. Checkout | 0/TBD | Not started | - |
