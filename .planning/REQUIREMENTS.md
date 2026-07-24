@@ -136,13 +136,53 @@ Which phases cover which requirements. Filled during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| (a preencher pelo roadmapper) | — | Pending |
+| AUTH-01 | Phase 2 | Pending |
+| AUTH-02 | Phase 2 | Pending |
+| AUTH-03 | Phase 2 | Pending |
+| PROD-01 | Phase 2 | Pending |
+| PROD-02 | Phase 2 | Pending |
+| PROD-03 | Phase 2 | Pending |
+| PROD-04 | Phase 2 | Pending |
+| CAT-01 | Phase 2 | Pending |
+| CAT-02 | Phase 2 | Pending |
+| THEME-01 | Phase 2 | Pending |
+| THEME-02 | Phase 2 | Pending |
+| THEME-03 | Phase 2 | Pending |
+| ORDER-01 | Phase 2 | Pending |
+| ORDER-02 | Phase 2 | Pending |
+| ORDER-03 | Phase 2 | Pending |
+| CUST-01 | Phase 2 | Pending |
+| COUP-01 | Phase 2 | Pending |
+| SHIP-01 | Phase 2 | Pending |
+| PIXEL-01 | Phase 2 | Pending |
+| DASH-01 | Phase 2 | Pending |
+| HOME-01 | Phase 3 | Pending |
+| HOME-02 | Phase 3 | Pending |
+| PDP-01 | Phase 3 | Pending |
+| PDP-02 | Phase 3 | Pending |
+| PDP-03 | Phase 3 | Pending |
+| CART-01 | Phase 3 | Pending |
+| CART-02 | Phase 3 | Pending |
+| CRO-01 | Phase 3 | Pending |
+| CRO-02 | Phase 3 | Pending |
+| CRO-03 | Phase 3 | Pending |
+| COUP-02 | Phase 4 | Pending |
+| SHIP-02 | Phase 4 | Pending |
+| CHK-01 | Phase 4 | Pending |
+| CHK-02 | Phase 4 | Pending |
+| CHK-03 | Phase 4 | Pending |
+| CHK-04 | Phase 4 | Pending |
+| CHK-05 | Phase 4 | Pending |
+| CHK-06 | Phase 4 | Pending |
+| PIXEL-02 | Phase 4 | Pending |
 
 **Coverage:**
-- v1 requirements: 33 total
-- Mapped to phases: 0 (pendente roadmap)
-- Unmapped: 33 ⚠️ (será resolvido na criação do roadmap)
+- v1 requirements: 39 total (corrected from initial stale count of 33 — recounted directly from the list above during roadmap creation)
+- Mapped to phases: 39/39 ✓
+- Unmapped: 0
+
+**Phase 1 (Schema & Foundation)** owns no requirement directly — it is foundational infrastructure (data model, migrations, seed data, `store_settings` cache mechanism) that Phase 2, 3, and 4 requirements depend on.
 
 ---
 *Requirements defined: 2026-07-24*
-*Last updated: 2026-07-24 after initial definition*
+*Last updated: 2026-07-24 after roadmap creation (traceability filled, requirement count corrected to 39)*

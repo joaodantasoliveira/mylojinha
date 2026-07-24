@@ -1,0 +1,91 @@
+# Roadmap: Minha Loja
+
+## Overview
+
+Minha Loja is built in the exact order requested by the user — schema, then admin, then storefront, then checkout — with two cross-cutting mechanisms pulled earlier than their "obvious" home based on architecture research: the `store_settings` cached-read path is a Phase 1 (schema) deliverable so no-deploy theming works from day one, and the `PaymentProvider` interface + mock adapter is built as the first plan of Phase 4 (checkout), before any checkout UI, so the riskiest integration point has a stable, realistic contract to build against. The journey runs from an empty repo with a correctly-modeled database, through a fully data-driven admin back-office, to a fast mobile-first storefront, and finally to an own-checkout flow (Pix/card via a swappable payment abstraction) that closes the loop back into order management.
+
+## Phases
+
+**Phase Numbering:**
+- Integer phases (1, 2, 3): Planned milestone work
+- Decimal phases (2.1, 2.2): Urgent insertions (marked with INSERTED)
+
+Decimal phases appear between their surrounding integers in numeric order.
+
+- [ ] **Phase 1: Schema & Foundation** - Data model, migrations, seed data, and the store-settings cache mechanism that everything else builds on.
+- [ ] **Phase 2: Admin Panel** - Dono da loja manages products, catalog, theme/appearance, orders, customers, coupons, shipping, pixels, and dashboard metrics — all without touching code.
+- [ ] **Phase 3: Storefront** - Customer browses a fast, mobile-first store (home, PDP, cart) fully driven by admin-configured data.
+- [ ] **Phase 4: Checkout** - Customer completes a purchase end-to-end (Pix/card) through an own, gateway-agnostic checkout with correct order/payment state.
+
+## Phase Details
+
+### Phase 1: Schema & Foundation
+**Goal**: The complete, correctly-modeled data foundation exists so admin, storefront, and checkout can all be built against real data without future schema rework.
+**Depends on**: Nothing (first phase)
+**Requirements**: None owned directly — this phase is foundational infrastructure that every other phase's requirements depend on (variant-level stock, order/payment modeling, and the `store_settings` mechanism underlie PROD-*, THEME-*, ORDER-*, CHK-* delivered in later phases).
+**Success Criteria** (what must be TRUE):
+  1. Prisma schema models Product → ProductVariant (stock) → ProductImage, Category/Collection (many-to-many), Order/OrderItem/Payment (price/name snapshotted), Coupon, ShippingConfig, and StoreSetting (key-value rows), and migrations apply cleanly against Supabase Postgres.
+  2. A seed script populates realistic sample data (products with variants/images, categories, store settings) so Phase 2/3 have real data to build against.
+  3. A `getStoreSettings()` cached-read accessor returns settings and reflects an update immediately after `revalidateTag` is called, verified directly (script/test) before any admin UI exists.
+  4. The app uses Supabase's pooled connection string (Supavisor/PgBouncer) at runtime and the direct URL only for migrations, via a Prisma client singleton, verified not to exhaust connections under concurrent test queries.
+**Plans**: TBD
+
+Plans:
+- [ ] 01-01: TBD
+
+### Phase 2: Admin Panel
+**Goal**: Dono da loja can log in and fully manage the store — products, catalog, appearance, orders, customers, coupons, shipping, pixels, and metrics — with every change reflected without a deploy.
+**Depends on**: Phase 1
+**Requirements**: AUTH-01, AUTH-02, AUTH-03, PROD-01, PROD-02, PROD-03, PROD-04, CAT-01, CAT-02, THEME-01, THEME-02, THEME-03, ORDER-01, ORDER-02, ORDER-03, CUST-01, COUP-01, SHIP-01, PIXEL-01, DASH-01
+**Success Criteria** (what must be TRUE):
+  1. Admin logs in at `/admin` with Better Auth, stays logged in across navigation/refresh, and is redirected to login when unauthenticated.
+  2. Admin creates/edits/deletes a product with variants (size/color, independent stock per variation), uploads and reorders multiple images with a chosen cover photo, and sees a visual low-stock alert per variant.
+  3. Admin creates categories/subcategories and thematic collections, and edits theme (colors, font, logo, favicon), banners (with scheduling), and home layout sections — with changes visible on the storefront without a deploy.
+  4. Admin views the order list and detail (items, customer, address, payment method), updates order status and adds a tracking code, views a customer list with order history, creates coupons (%, fixed, free shipping) with validity/minimum rules, configures fixed shipping rates by region/CEP range, sets pixel IDs (Meta/GA4/TikTok), and views dashboard metrics (sales day/month, AOV, top products, pending orders).
+**Plans**: TBD
+**UI hint**: yes
+
+Plans:
+- [ ] 02-01: TBD
+
+### Phase 3: Storefront
+**Goal**: A customer can browse the store, discover products, and build a cart on a fast, mobile-first experience, fully driven by admin-configured data and appearance.
+**Depends on**: Phase 2 (needs real admin-managed catalog, theme, and settings to render against)
+**Requirements**: HOME-01, HOME-02, PDP-01, PDP-02, PDP-03, CART-01, CART-02, CRO-01, CRO-02, CRO-03
+**Success Criteria** (what must be TRUE):
+  1. Customer sees the home page with the admin-configured main banner, a product grid with filters (category, price, size) and sorting, and configurable sections (best-sellers, new arrivals, deals).
+  2. Customer opens a product page with a zoomable image gallery, strikethrough discounted price when applicable, variant selection showing available stock, related products, and can click "Buy Now" (goes straight to checkout) or "Add to Cart".
+  3. Customer adds/removes items and updates quantity in the cart (drawer and full page) without leaving the page, seeing subtotal and a free-shipping progress bar.
+  4. Every page in the shopping flow is mobile-first and responsive, images are optimized (WebP/AVIF, lazy-loaded), and a sticky mobile add-to-cart/buy-now bar stays visible while scrolling the PDP.
+**Plans**: TBD
+**UI hint**: yes
+
+Plans:
+- [ ] 03-01: TBD
+
+### Phase 4: Checkout
+**Goal**: A customer can complete a purchase end-to-end (identification through payment confirmation) inside the site, with order and payment state always kept correct and automatically in sync — built on a payment abstraction that can accept a real gateway later without a rewrite.
+**Depends on**: Phase 3 (cart and data contract), Phase 1 (schema), Phase 2 (order management screens, shipping/coupon config)
+**Requirements**: COUP-02, SHIP-02, CHK-01, CHK-02, CHK-03, CHK-04, CHK-05, CHK-06, PIXEL-02
+**Success Criteria** (what must be TRUE):
+  1. A `PaymentProvider` interface (`createPixCharge`, `createCardCharge`, `getPaymentStatus`, `handleWebhook`) exists with a realistic mock adapter simulating pending/approved/declined/expired states, and all checkout code calls only the interface — never gateway-specific logic.
+  2. Customer completes guest identification (name/email/phone), enters a CEP with ViaCEP-based address autofill and sees calculated shipping, applies a coupon with server-side validation and total recalculation, and reviews an order summary before confirming.
+  3. Customer pays via Pix (QR code + copy-and-paste) or installment credit card through the `PaymentProvider` interface, then lands on a thank-you page whose payment status updates in real time (polling and/or webhook).
+  4. The payment webhook updates order status automatically and idempotently — duplicate or out-of-order deliveries do not corrupt state — and stock is decremented atomically (no overselling) as part of order creation.
+  5. Standard pixel events (PageView, ViewContent, AddToCart, InitiateCheckout, Purchase) fire automatically across the storefront and checkout flow using the IDs configured in Phase 2.
+**Plans**: TBD
+
+Plans:
+- [ ] 04-01: TBD
+
+## Progress
+
+**Execution Order:**
+Phases execute in numeric order: 1 → 2 → 3 → 4
+
+| Phase | Plans Complete | Status | Completed |
+|-------|----------------|--------|-----------|
+| 1. Schema & Foundation | 0/TBD | Not started | - |
+| 2. Admin Panel | 0/TBD | Not started | - |
+| 3. Storefront | 0/TBD | Not started | - |
+| 4. Checkout | 0/TBD | Not started | - |
