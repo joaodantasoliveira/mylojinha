@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+:root {
+  --color-primary: #111827;
+  --color-secondary: #6b7280;
+  --color-cta: #f97316;
+}
