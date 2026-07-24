@@ -1,4 +1,4 @@
-import { PrismaClient } from "@prisma/client";
+import { PrismaClient, Prisma } from "@prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { Pool } from "pg";
 
@@ -137,8 +137,8 @@ async function main() {
       { key: "theme.secondaryColor", value: "#6b7280" },
       { key: "theme.ctaColor", value: "#f97316" },
       { key: "theme.fontFamily", value: "Inter" },
-      { key: "theme.logoUrl", value: null },
-      { key: "theme.faviconUrl", value: null },
+      { key: "theme.logoUrl", value: Prisma.JsonNull },
+      { key: "theme.faviconUrl", value: Prisma.JsonNull },
     ],
   });
 
