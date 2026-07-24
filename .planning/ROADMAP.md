@@ -28,10 +28,12 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. A seed script populates realistic sample data (products with variants/images, categories, store settings) so Phase 2/3 have real data to build against.
   3. A `getStoreSettings()` cached-read accessor returns settings and reflects an update immediately after `revalidateTag` is called, verified directly (script/test) before any admin UI exists.
   4. The app uses Supabase's pooled connection string (Supavisor/PgBouncer) at runtime and the direct URL only for migrations, via a Prisma client singleton, verified not to exhaust connections under concurrent test queries.
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] 01-01: TBD
+- [ ] 01-01-PLAN.md — Scaffold Next.js 16 app + author full 13-model Prisma schema + Prisma client singleton
+- [ ] 01-02-PLAN.md — [BLOCKING] Push schema to Supabase Postgres + seed realistic sample data
+- [ ] 01-03-PLAN.md — getStoreSettings() cached-read mechanism + revalidateTag + connection-pool concurrency verification
 
 ### Phase 2: Admin Panel
 **Goal**: Dono da loja can log in and fully manage the store — products, catalog, appearance, orders, customers, coupons, shipping, pixels, and metrics — with every change reflected without a deploy.
