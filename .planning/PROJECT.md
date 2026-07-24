@@ -57,7 +57,7 @@ O dono da loja consegue cadastrar produtos, configurar a aparência da loja (cor
 - **Tech stack**: Next.js (App Router) + TypeScript + TailwindCSS no frontend; API Routes do Next.js (ou Nest/Express se necessário) no backend — definido pelo usuário
 - **Banco de dados**: Supabase via Prisma ORM — definido pelo usuário
 - **Storage de imagens**: S3-compatível (ex: Cloudflare R2) — definido pelo usuário
-- **Autenticação**: NextAuth (ou JWT) para admin; checkout como convidado para cliente — definido pelo usuário
+- **Autenticação**: Better Auth para admin (substitui NextAuth, que entrou em modo de manutenção — decisão tomada após pesquisa, confirmada pelo usuário); checkout como convidado para cliente
 - **Deploy**: Vercel (frontend) + banco gerenciado — definido pelo usuário
 - **Configurabilidade**: cores/fontes/banners/textos de destaque vêm de tabela `store_settings` no banco, nunca hardcoded — requisito explícito do usuário
 - **Pagamento**: interface `PaymentProvider` desacoplada — gateway real só entra depois de decisão explícita do usuário
@@ -71,6 +71,7 @@ O dono da loja consegue cadastrar produtos, configurar a aparência da loja (cor
 | Fluxo estruturado GSD (fases: schema → admin → loja → checkout) | Escopo grande demais para uma sessão só; usuário escolheu GSD sobre abordagem direta | — Pending |
 | Escala inicial pequena (~200 produtos) mas schema pensado para crescer | Evita retrabalho de schema mais tarde sem over-engineering agora | — Pending |
 | Modo YOLO, granularidade Coarse, execução paralela, pesquisa habilitada, plan-check e verifier habilitados | Preferências do usuário para este projeto | — Pending |
+| Better Auth em vez de NextAuth para autenticação do admin | Pesquisa mostrou que NextAuth está em modo de manutenção (v5 travada em beta); Better Auth é o sucessor ativamente mantido para Next.js App Router | — Pending |
 
 ## Evolution
 
