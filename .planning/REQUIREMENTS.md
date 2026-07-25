@@ -15,10 +15,10 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Produtos (PROD)
 
-- [ ] **PROD-01**: Admin pode criar/editar/excluir produtos (título, descrição rich text, preço, preço promocional, SKU, categoria, status ativo/rascunho/esgotado)
-- [ ] **PROD-02**: Admin pode cadastrar variações de produto (tamanho/cor) com estoque independente por variação
+- [x] **PROD-01**: Admin pode criar/editar/excluir produtos (título, descrição rich text, preço, preço promocional, SKU, categoria, status ativo/rascunho/esgotado)
+- [x] **PROD-02**: Admin pode cadastrar variações de produto (tamanho/cor) com estoque independente por variação
 - [x] **PROD-03**: Admin pode fazer upload de múltiplas imagens por produto, reordenar e definir foto de capa
-- [ ] **PROD-04**: Admin recebe alerta visual de estoque baixo por variação
+- [x] **PROD-04**: Admin recebe alerta visual de estoque baixo por variação
 
 ### Categorias e Vitrines (CAT)
 
@@ -139,10 +139,10 @@ Which phases cover which requirements. Filled during roadmap creation.
 | AUTH-01 | Phase 2 | Complete |
 | AUTH-02 | Phase 2 | Complete |
 | AUTH-03 | Phase 2 | Complete |
-| PROD-01 | Phase 2 | Pending |
-| PROD-02 | Phase 2 | Pending |
+| PROD-01 | Phase 2 | Complete |
+| PROD-02 | Phase 2 | Complete |
 | PROD-03 | Phase 2 | Complete |
-| PROD-04 | Phase 2 | Pending |
+| PROD-04 | Phase 2 | Complete |
 | CAT-01 | Phase 2 | Pending |
 | CAT-02 | Phase 2 | Pending |
 | THEME-01 | Phase 2 | Pending |

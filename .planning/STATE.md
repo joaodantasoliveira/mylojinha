@@ -4,13 +4,13 @@ milestone: v1.0
 milestone_name: milestone
 status: executing
 stopped_at: Completed 02-02-PLAN.md (Cloudflare R2 presigned-upload infrastructure)
-last_updated: "2026-07-25T01:49:58.464Z"
+last_updated: "2026-07-25T02:15:19.720Z"
 last_activity: 2026-07-25
 progress:
   total_phases: 4
   completed_phases: 1
   total_plans: 13
-  completed_plans: 5
+  completed_plans: 6
   percent: 25
 ---
 
@@ -26,11 +26,11 @@ See: .planning/PROJECT.md (updated 2026-07-24)
 ## Current Position
 
 Phase: 02 (Admin Panel) — EXECUTING
-Plan: 2 of 10
+Plan: 3 of 10
 Status: Ready to execute
 Last activity: 2026-07-25
 
-Progress: [████░░░░░░] 38%
+Progress: [█████░░░░░] 46%
 
 ## Performance Metrics
 
@@ -57,6 +57,7 @@ Progress: [████░░░░░░] 38%
 | Phase 01 P03 | 8min | 3 tasks | 5 files |
 | Phase 02 P01 | 45min | 3 tasks | 22 files |
 | Phase 02 P02 | 25min | 2 tasks | 6 files |
+| Phase 02 P03 | 40min | 3 tasks | 25 files |
 
 ## Accumulated Context
 
@@ -76,6 +77,8 @@ Recent decisions affecting current work:
 - [Phase 02-01]: Better Auth CLI schema generation run against a temporary standalone config (deleted after use) because auth.ts imports the server-only-guarded Prisma singleton, unresolvable by the CLI's plain Node loader
 - [Phase 02-01]: scripts/create-admin.ts uses its own offline betterAuth instance with disableSignUp: false (never exposed over HTTP) to seed the single admin account; the real app instance (auth.ts) keeps disableSignUp: true
 - [Phase 02-02]: R2 client reads R2_ENDPOINT and R2_PUBLIC_URL directly from env instead of deriving endpoint from R2_ACCOUNT_ID — Matches the already-configured, live-tested .env.local values; avoids introducing a second unused env var path
+- [Phase 02-03]: isLowStock() lives in src/lib/stock.ts, not src/server/products/variants.ts — a file-level "use server" module can only export async functions, and the client-side variant table needs to import this pure comparison helper directly without pulling Prisma into the browser bundle
+- [Phase 02-03]: Category/status selects use native HTML <select>/checkbox controls instead of the shadcn Select primitive — this repo's shadcn kit wraps Base UI (not Radix), and native controls avoid that integration risk while still satisfying the UI-SPEC form convention
 
 ### Pending Todos
 
@@ -96,6 +99,6 @@ Items acknowledged and carried forward from previous milestone close:
 
 ## Session Continuity
 
-Last session: 2026-07-25T01:49:58.406Z
+Last session: 2026-07-25T02:15:10.246Z
 Stopped at: Completed 02-02-PLAN.md (Cloudflare R2 presigned-upload infrastructure)
 Resume file: None
