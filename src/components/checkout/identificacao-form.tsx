@@ -1,10 +1,13 @@
 "use client";
 
+import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
 import { identificationSchema, type IdentificationInput } from "@/lib/validations/checkout";
 import { useCheckoutStore } from "@/store/checkout-store";
+import { cartItemCount, cartSubtotalCents, useCartStore } from "@/store/cart-store";
+import { trackInitiateCheckout } from "@/lib/pixels/pixel-events";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -17,6 +20,12 @@ export function IdentificacaoForm() {
   const router = useRouter();
   const customer = useCheckoutStore((s) => s.customer);
   const setCustomer = useCheckoutStore((s) => s.setCustomer);
+  const items = useCartStore((s) => s.items);
+
+  useEffect(() => {
+    trackInitiateCheckout({ valueCents: cartSubtotalCents(items), itemCount: cartItemCount(items) });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const {
     register,

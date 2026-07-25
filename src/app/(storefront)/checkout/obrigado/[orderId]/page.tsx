@@ -47,6 +47,7 @@ export default async function ObrigadoPage({
         initialOrderStatus={order.status}
         initialPaymentStatus={payment?.status ?? "pending"}
         initialPixCharge={pixCharge}
+        totalCents={order.totalCents}
       />
       <Link
         href="/"

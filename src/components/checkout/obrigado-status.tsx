@@ -8,6 +8,7 @@ import {
   type PaymentStatusUpdate,
 } from "@/components/checkout/payment-status-poller";
 import { PixPanel } from "@/components/checkout/pix-panel";
+import { PurchaseTracker } from "@/components/checkout/purchase-tracker";
 
 interface PixChargeData {
   qrCodeBase64: string;
@@ -35,6 +36,7 @@ export function ObrigadoStatus({
   initialOrderStatus,
   initialPaymentStatus,
   initialPixCharge,
+  totalCents,
 }: {
   orderId: string;
   orderNumber: number;
@@ -42,6 +44,7 @@ export function ObrigadoStatus({
   initialOrderStatus: string;
   initialPaymentStatus: string;
   initialPixCharge: PixChargeData | null;
+  totalCents: number;
 }) {
   const [orderStatus, setOrderStatus] = useState(initialOrderStatus);
   const [paymentStatus, setPaymentStatus] = useState(initialPaymentStatus);
@@ -61,6 +64,8 @@ export function ObrigadoStatus({
 
   return (
     <div className="flex w-full flex-col items-center gap-6">
+      <PurchaseTracker orderId={orderId} orderStatus={orderStatus} valueCents={totalCents} />
+
       {isPaid && (
         <div className="flex flex-col items-center gap-2">
           <CheckCircle2 className="size-12 text-[#16a34a]" aria-hidden="true" />
