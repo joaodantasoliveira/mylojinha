@@ -18,11 +18,11 @@ export interface SelectableVariant {
  * "Esgotado"), or null if the combination doesn't resolve to exactly one
  * variant (e.g. one axis still unselected).
  */
-export function resolveVariant(
-  variants: SelectableVariant[],
+export function resolveVariant<V extends SelectableVariant>(
+  variants: V[],
   size: string | null,
   color: string | null,
-): SelectableVariant | null {
+): V | null {
   return variants.find((v) => v.size === size && v.color === color) ?? null;
 }
 
@@ -30,13 +30,13 @@ function distinctValues(values: (string | null)[]): string[] {
   return Array.from(new Set(values.filter((v): v is string => v !== null)));
 }
 
-export function VariantSelector({
+export function VariantSelector<V extends SelectableVariant>({
   variants,
   onVariantChange,
   showValidation,
 }: {
-  variants: SelectableVariant[];
-  onVariantChange: (variant: SelectableVariant | null) => void;
+  variants: V[];
+  onVariantChange: (variant: V | null) => void;
   showValidation: boolean;
 }) {
   const sizes = distinctValues(variants.map((v) => v.size));
