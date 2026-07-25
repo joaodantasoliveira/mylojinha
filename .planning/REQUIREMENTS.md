@@ -73,8 +73,8 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Carrinho (CART)
 
-- [ ] **CART-01**: Cliente pode adicionar/remover itens e atualizar quantidade no carrinho (drawer lateral + página completa) sem sair da página
-- [ ] **CART-02**: Cliente visualiza subtotal e barra de progresso de frete grátis (quando configurado)
+- [x] **CART-01**: Cliente pode adicionar/remover itens e atualizar quantidade no carrinho (drawer lateral + página completa) sem sair da página
+- [x] **CART-02**: Cliente visualiza subtotal e barra de progresso de frete grátis (quando configurado)
 
 ### Checkout (CHK)
 
@@ -161,8 +161,8 @@ Which phases cover which requirements. Filled during roadmap creation.
 | PDP-01 | Phase 3 | Complete |
 | PDP-02 | Phase 3 | Complete |
 | PDP-03 | Phase 3 | Complete |
-| CART-01 | Phase 3 | Pending |
-| CART-02 | Phase 3 | Pending |
+| CART-01 | Phase 3 | Complete |
+| CART-02 | Phase 3 | Complete |
 | CRO-01 | Phase 3 | Complete |
 | CRO-02 | Phase 3 | Complete |
 | CRO-03 | Phase 3 | Complete |
