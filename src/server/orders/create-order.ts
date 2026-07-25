@@ -1,4 +1,4 @@
-"use server";
+import "server-only";
 
 import { prisma } from "@/server/db/prisma";
 import { getPaymentProvider } from "@/server/payments/provider-factory";
