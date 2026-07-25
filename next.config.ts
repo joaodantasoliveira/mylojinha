@@ -12,7 +12,10 @@ function r2RemotePatterns() {
 }
 
 const nextConfig: NextConfig = {
-  images: { remotePatterns: r2RemotePatterns() },
+  images: {
+    remotePatterns: r2RemotePatterns(),
+    formats: ["image/avif", "image/webp"],
+  },
 };
 
 export default nextConfig;
