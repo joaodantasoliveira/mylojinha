@@ -57,7 +57,7 @@ Plans:
 - [x] 02-07-PLAN.md — Order list/detail/status+tracking + customer list
 - [x] 02-08-PLAN.md — Pixel IDs (Meta/GA4/TikTok) + dashboard metrics
 - [x] 02-09-PLAN.md — Theme editor (colors/font/logo/favicon) with live preview
-- [ ] 02-10-PLAN.md — Banner editor (scheduling) + home layout section composer
+- [x] 02-10-PLAN.md — Banner editor (scheduling) + home layout section composer
 
 ### Phase 3: Storefront
 **Goal**: A customer can browse the store, discover products, and build a cart on a fast, mobile-first experience, fully driven by admin-configured data and appearance.
@@ -97,6 +97,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Schema & Foundation | 3/3 | Complete   | 2026-07-24 |
-| 2. Admin Panel | 8/10 | In Progress|  |
+| 2. Admin Panel | 9/10 | In Progress|  |
 | 3. Storefront | 0/TBD | Not started | - |
 | 4. Checkout | 0/TBD | Not started | - |

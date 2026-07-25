@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 02-09-PLAN.md (Theme Editor)
-last_updated: "2026-07-25T03:32:37.754Z"
+stopped_at: Completed 02-10-PLAN.md (Banner Editor + Home Layout Composer) — Phase 02 complete
+last_updated: "2026-07-25T03:46:46.179Z"
 last_activity: 2026-07-25
 progress:
   total_phases: 4
   completed_phases: 1
   total_plans: 13
-  completed_plans: 11
+  completed_plans: 12
   percent: 25
 ---
 
@@ -25,12 +25,12 @@ See: .planning/PROJECT.md (updated 2026-07-24)
 
 ## Current Position
 
-Phase: 02 (Admin Panel) — EXECUTING
-Plan: 8 of 10
-Status: Ready to execute
+Phase: 02 (Admin Panel) — COMPLETE
+Plan: 10 of 10
+Status: All plans complete
 Last activity: 2026-07-25
 
-Progress: [█████████░] 85%
+Progress: [█████████░] 92%
 
 ## Performance Metrics
 
@@ -63,6 +63,7 @@ Progress: [█████████░] 85%
 | Phase 02 P07 | 25min | 2 tasks | 8 files |
 | Phase 02 P08 | 20min | 2 tasks | 6 files |
 | Phase 02 P09 | 20min | 2 tasks | 5 files |
+| Phase 02 P10 | 30min | 2 tasks | 12 files |
 
 ## Accumulated Context
 
@@ -92,6 +93,9 @@ Recent decisions affecting current work:
 - [Phase 02-08]: isLowStock imported from src/lib/stock.ts (not src/server/products/variants.ts as the plan interfaces section stated) for dashboard low-stock count, matching plan 02-03's established shared-helper location
 - [Phase 02-09]: fontFamily normalized case-insensitively in getThemeSettings() (fallback geist) since Phase 1 seed data stores theme.fontFamily as capitalized Inter, not the lowercase THEME_FONT_OPTIONS enum
 - [Phase 02-09]: Logo/favicon upload implemented inline in theme-form.tsx via POST /api/admin/uploads + PUT, since no product-image-uploader.tsx component exists in the repo to reuse as the plan intended
+- [Phase 02-10]: Added /admin/aparencia/banners/novo, /admin/aparencia/banners/[id] create/edit routes beyond the plan's explicit file list — mirrors the create/edit page split established by plans 02-05/02-06/02-08 (Rule 2 - missing critical functionality)
+- [Phase 02-10]: Installed @dnd-kit/core, @dnd-kit/sortable, @dnd-kit/utilities (STACK.md-recommended but not yet installed by any prior plan) — required for the home-layout composer's drag-reorder UI, the first reorder surface in the admin panel
+- [Phase 02-10]: Banner scheduling built as two independent single-date Popover+Calendar pickers (startsAt/endsAt), matching the coupon form's validity-window pattern (plan 02-06) rather than a date-time range component
 
 ### Pending Todos
 
@@ -112,6 +116,6 @@ Items acknowledged and carried forward from previous milestone close:
 
 ## Session Continuity
 
-Last session: 2026-07-25T03:32:37.650Z
-Stopped at: Completed 02-09-PLAN.md (Theme Editor)
+Last session: 2026-07-25T03:46:46.179Z
+Stopped at: Completed 02-10-PLAN.md (Banner Editor + Home Layout Composer) — Phase 02 complete
 Resume file: None

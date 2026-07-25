@@ -28,8 +28,8 @@ Requirements for initial release. Each maps to roadmap phases.
 ### Tema e Layout (THEME)
 
 - [x] **THEME-01**: Admin pode configurar cor primária, secundária, cor de CTA, fonte, logo e favicon, refletindo na loja sem deploy
-- [ ] **THEME-02**: Admin pode criar/editar banners (home/categoria) com imagem, texto, link e agendamento de início/fim
-- [ ] **THEME-03**: Admin pode compor a home a partir de seções configuráveis (grid, carrossel, destaque, prova social)
+- [x] **THEME-02**: Admin pode criar/editar banners (home/categoria) com imagem, texto, link e agendamento de início/fim
+- [x] **THEME-03**: Admin pode compor a home a partir de seções configuráveis (grid, carrossel, destaque, prova social)
 
 ### Pedidos (ORDER)
 
@@ -146,8 +146,8 @@ Which phases cover which requirements. Filled during roadmap creation.
 | CAT-01 | Phase 2 | Complete |
 | CAT-02 | Phase 2 | Complete |
 | THEME-01 | Phase 2 | Complete |
-| THEME-02 | Phase 2 | Pending |
-| THEME-03 | Phase 2 | Pending |
+| THEME-02 | Phase 2 | Complete |
+| THEME-03 | Phase 2 | Complete |
 | ORDER-01 | Phase 2 | Complete |
 | ORDER-02 | Phase 2 | Complete |
 | ORDER-03 | Phase 2 | Complete |
