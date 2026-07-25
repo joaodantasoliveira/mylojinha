@@ -68,11 +68,14 @@ Plans:
   2. Customer opens a product page with a zoomable image gallery, strikethrough discounted price when applicable, variant selection showing available stock, related products, and can click "Buy Now" (goes straight to checkout) or "Add to Cart".
   3. Customer adds/removes items and updates quantity in the cart (drawer and full page) without leaving the page, seeing subtotal and a free-shipping progress bar.
   4. Every page in the shopping flow is mobile-first and responsive, images are optimized (WebP/AVIF, lazy-loaded), and a sticky mobile add-to-cart/buy-now bar stays visible while scrolling the PDP.
-**Plans**: TBD
+**Plans**: 4 plans
 **UI hint**: yes
 
 Plans:
-- [ ] 03-01: TBD
+- [ ] 03-01-PLAN.md — Storefront foundation: layout/header/footer, runtime theme CSS-var injection, R2 image domain whitelist, ProductCard, cart Zustand store, product read-query layer
+- [ ] 03-02-PLAN.md — Home page: admin banner, filterable/sortable product grid, admin-composed home sections
+- [ ] 03-03-PLAN.md — PDP: gallery, variant selector, price, add-to-cart/buy-now CTAs, sticky mobile bar, related products
+- [ ] 03-04-PLAN.md — Cart drawer + full page + free-shipping bar + /checkout stub handoff
 
 ### Phase 4: Checkout
 **Goal**: A customer can complete a purchase end-to-end (identification through payment confirmation) inside the site, with order and payment state always kept correct and automatically in sync — built on a payment abstraction that can accept a real gateway later without a rewrite.
@@ -98,5 +101,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 |-------|----------------|--------|-----------|
 | 1. Schema & Foundation | 3/3 | Complete   | 2026-07-24 |
 | 2. Admin Panel | 10/10 | Complete   | 2026-07-25 |
-| 3. Storefront | 0/TBD | Not started | - |
+| 3. Storefront | 0/4 | Not started | - |
 | 4. Checkout | 0/TBD | Not started | - |
