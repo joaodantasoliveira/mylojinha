@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 02-01-PLAN.md (Better Auth + admin shell)
-last_updated: "2026-07-25T00:38:21.070Z"
+stopped_at: Completed 02-02-PLAN.md (Cloudflare R2 presigned-upload infrastructure)
+last_updated: "2026-07-25T01:49:58.464Z"
 last_activity: 2026-07-25
 progress:
   total_phases: 4
   completed_phases: 1
   total_plans: 13
-  completed_plans: 4
+  completed_plans: 5
   percent: 25
 ---
 
@@ -26,11 +26,11 @@ See: .planning/PROJECT.md (updated 2026-07-24)
 ## Current Position
 
 Phase: 02 (Admin Panel) — EXECUTING
-Plan: 1 of 10
+Plan: 2 of 10
 Status: Ready to execute
 Last activity: 2026-07-25
 
-Progress: [███░░░░░░░] 31%
+Progress: [████░░░░░░] 38%
 
 ## Performance Metrics
 
@@ -56,6 +56,7 @@ Progress: [███░░░░░░░] 31%
 | Phase 01 P02 | 15min | 2 tasks | 2 files |
 | Phase 01 P03 | 8min | 3 tasks | 5 files |
 | Phase 02 P01 | 45min | 3 tasks | 22 files |
+| Phase 02 P02 | 25min | 2 tasks | 6 files |
 
 ## Accumulated Context
 
@@ -74,6 +75,7 @@ Recent decisions affecting current work:
 - [Phase 01-03]: Standalone verification scripts build their own Prisma client instead of importing the app singleton — src/server/db/prisma.ts is guarded by import "server-only", unresolvable outside Next's bundler under plain tsx/node; mirrors the pattern already established by prisma/seed.ts in plan 01-02
 - [Phase 02-01]: Better Auth CLI schema generation run against a temporary standalone config (deleted after use) because auth.ts imports the server-only-guarded Prisma singleton, unresolvable by the CLI's plain Node loader
 - [Phase 02-01]: scripts/create-admin.ts uses its own offline betterAuth instance with disableSignUp: false (never exposed over HTTP) to seed the single admin account; the real app instance (auth.ts) keeps disableSignUp: true
+- [Phase 02-02]: R2 client reads R2_ENDPOINT and R2_PUBLIC_URL directly from env instead of deriving endpoint from R2_ACCOUNT_ID — Matches the already-configured, live-tested .env.local values; avoids introducing a second unused env var path
 
 ### Pending Todos
 
@@ -94,6 +96,6 @@ Items acknowledged and carried forward from previous milestone close:
 
 ## Session Continuity
 
-Last session: 2026-07-25T00:38:20.914Z
-Stopped at: Completed 02-01-PLAN.md (Better Auth + admin shell)
+Last session: 2026-07-25T01:49:58.406Z
+Stopped at: Completed 02-02-PLAN.md (Cloudflare R2 presigned-upload infrastructure)
 Resume file: None
