@@ -78,8 +78,8 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Checkout (CHK)
 
-- [ ] **CHK-01**: Cliente completa identificação com opção de checkout como convidado (nome, e-mail, telefone)
-- [ ] **CHK-02**: Cliente informa CEP com busca automática de endereço (ViaCEP) e vê o frete calculado
+- [x] **CHK-01**: Cliente completa identificação com opção de checkout como convidado (nome, e-mail, telefone)
+- [x] **CHK-02**: Cliente informa CEP com busca automática de endereço (ViaCEP) e vê o frete calculado
 - [x] **CHK-03**: Cliente paga via Pix (QR Code + copia e cola) ou cartão de crédito parcelado, através da interface `PaymentProvider` (mock adapter no v1)
 - [x] **CHK-04**: Cliente revisa resumo do pedido antes de confirmar
 - [ ] **CHK-05**: Cliente vê página de obrigado com status do pagamento atualizado em tempo real (polling/webhook)
@@ -168,8 +168,8 @@ Which phases cover which requirements. Filled during roadmap creation.
 | CRO-03 | Phase 3 | Complete |
 | COUP-02 | Phase 4 | Complete |
 | SHIP-02 | Phase 4 | Complete |
-| CHK-01 | Phase 4 | Pending |
-| CHK-02 | Phase 4 | Pending |
+| CHK-01 | Phase 4 | Complete |
+| CHK-02 | Phase 4 | Complete |
 | CHK-03 | Phase 4 | Complete |
 | CHK-04 | Phase 4 | Complete |
 | CHK-05 | Phase 4 | Pending |

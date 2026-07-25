@@ -94,7 +94,7 @@ Plans:
 - [x] 04-01-PLAN.md — PaymentProvider interface + realistic MockAdapter (pending/approved/declined/expired) + provider factory
 - [x] 04-02-PLAN.md — ViaCEP lookup + shipping cost calculation by CEP range + server-side coupon validation
 - [x] 04-03-PLAN.md — Atomic order-creation transaction (stock decrement + Order/OrderItem/Payment + PaymentProvider charge)
-- [ ] 04-04-PLAN.md — Checkout shell/stepper + Step 1 Identificação + Step 2 Entrega (CEP autofill + shipping display)
+- [x] 04-04-PLAN.md — Checkout shell/stepper + Step 1 Identificação + Step 2 Entrega (CEP autofill + shipping display)
 - [ ] 04-05-PLAN.md — Step 3 Pagamento (method/installments/coupon) + Step 4 Revisão (summary + submit)
 - [ ] 04-06-PLAN.md — Idempotent webhook handler + payment-status polling route + thank-you page (Pix panel, live status)
 - [ ] 04-07-PLAN.md — Pixel events (PageView/ViewContent/AddToCart/InitiateCheckout/Purchase) wired across storefront + checkout
@@ -109,4 +109,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | 1. Schema & Foundation | 3/3 | Complete   | 2026-07-24 |
 | 2. Admin Panel | 10/10 | Complete   | 2026-07-25 |
 | 3. Storefront | 4/4 | Complete   | 2026-07-25 |
-| 4. Checkout | 3/7 | In Progress|  |
+| 4. Checkout | 4/7 | In Progress|  |

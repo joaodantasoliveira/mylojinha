@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 04-03-PLAN.md
-last_updated: "2026-07-25T10:11:26.048Z"
+stopped_at: Completed 04-checkout-04-PLAN.md
+last_updated: "2026-07-25T14:16:53.351Z"
 last_activity: 2026-07-25
 progress:
   total_phases: 4
   completed_phases: 3
   total_plans: 24
-  completed_plans: 20
+  completed_plans: 21
   percent: 75
 ---
 
@@ -26,11 +26,11 @@ See: .planning/PROJECT.md (updated 2026-07-24)
 ## Current Position
 
 Phase: 04 (Checkout) — IN PROGRESS
-Plan: 3 of 7 (04-01 complete — PaymentProvider interface + MockAdapter)
+Plan: 4 of 7 (04-01 complete — PaymentProvider interface + MockAdapter)
 Status: Ready to execute
 Last activity: 2026-07-25
 
-Progress: [████████░░] 83%
+Progress: [█████████░] 88%
 
 ## Performance Metrics
 
@@ -72,6 +72,7 @@ Progress: [████████░░] 83%
 | Phase 04 P01 | 25min | 2 tasks | 5 files |
 | Phase 04 P02 | 26min | 2 tasks | 8 files |
 | Phase 04 P03 | 20min | 1 tasks | 3 files |
+| Phase 04-checkout P04 | resumed | 3 tasks | 10 files |
 
 ## Accumulated Context
 
@@ -120,6 +121,8 @@ Recent decisions affecting current work:
 - [Phase 04-02]: validateCoupon accepts an optional Prisma tx client param so it can be reused atomically inside 04-03's order-creation transaction
 - [Phase ?]: [Phase 04-03]: mapNormalizedToDbStatus lives in create-order.ts, exported for plan 04-06's webhook handler to reuse directly rather than a new shared file
 - [Phase ?]: [Phase 04-03]: ORDER_STATUS_FORWARD_MAP is a new strict sibling to Phase 2's advisory-only ORDER_STATUS_TRANSITIONS; the Phase 2 admin map was left unmodified
+- [Phase ?]: checkout-store.ts persists to sessionStorage (not localStorage) since it accumulates guest PII, reducing exposure window vs. cart's longer-lived storage
+- [Phase ?]: entrega-form.tsx requires checkout-store.shipping to be set before advancing to payment; shows inline guard message if the customer submits before the shipping-cost lookup resolves
 
 ### Pending Todos
 
@@ -140,6 +143,6 @@ Items acknowledged and carried forward from previous milestone close:
 
 ## Session Continuity
 
-Last session: 2026-07-25T10:11:25.307Z
-Stopped at: Completed 04-03-PLAN.md
+Last session: 2026-07-25T14:16:53.309Z
+Stopped at: Completed 04-checkout-04-PLAN.md
 Resume file: None
