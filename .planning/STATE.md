@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 04-checkout-05-PLAN.md
-last_updated: "2026-07-25T14:35:54.092Z"
+stopped_at: Completed 04-checkout-06-PLAN.md
+last_updated: "2026-07-25T14:52:13.148Z"
 last_activity: 2026-07-25
 progress:
   total_phases: 4
   completed_phases: 3
   total_plans: 24
-  completed_plans: 22
+  completed_plans: 23
   percent: 75
 ---
 
@@ -26,11 +26,11 @@ See: .planning/PROJECT.md (updated 2026-07-24)
 ## Current Position
 
 Phase: 04 (Checkout) — IN PROGRESS
-Plan: 5 of 7 (04-01 complete — PaymentProvider interface + MockAdapter)
+Plan: 6 of 7 (04-01 complete — PaymentProvider interface + MockAdapter)
 Status: Ready to execute
 Last activity: 2026-07-25
 
-Progress: [█████████░] 92%
+Progress: [██████████] 96%
 
 ## Performance Metrics
 
@@ -74,6 +74,7 @@ Progress: [█████████░] 92%
 | Phase 04 P03 | 20min | 1 tasks | 3 files |
 | Phase 04-checkout P04 | resumed | 3 tasks | 10 files |
 | Phase 04-checkout P05 | 13min | 3 tasks | 11 files |
+| Phase 04-checkout P06 | 35min | 2 tasks | 9 files |
 
 ## Accumulated Context
 
@@ -126,6 +127,9 @@ Recent decisions affecting current work:
 - [Phase ?]: entrega-form.tsx requires checkout-store.shipping to be set before advancing to payment; shows inline guard message if the customer submits before the shipping-cost lookup resolves
 - [Phase 04-05]: checkout-store.ts extended with an additive cardToken field so the tokenized card credential carries from Step 3 to Step 4 without re-collection
 - [Phase 04-05]: create-order.ts's use server directive replaced with server-only since Next.js requires every export of a use server file reachable from the client bundle to be async; createOrder is only ever invoked from submit-order-action.ts and tests
+- [Phase 04-checkout]: handleWebhookEvent is the single shared idempotent handler (PaymentEvent unique-constraint insert-first, forward-only PaymentStatus map, rawPayload merge-not-overwrite) called by both the webhook route and the reconciliation poll
+- [Phase 04-checkout]: regeneratePixChargeAction reuses the same Payment row for a fresh Pix charge, never creating a new row
+- [Phase 04-checkout]: Added src/components/checkout/obrigado-status.tsx (not in plan's files_modified) as the client state owner the poller's callback-driven architecture required
 
 ### Pending Todos
 
@@ -146,6 +150,6 @@ Items acknowledged and carried forward from previous milestone close:
 
 ## Session Continuity
 
-Last session: 2026-07-25T14:35:54.066Z
-Stopped at: Completed 04-checkout-05-PLAN.md
+Last session: 2026-07-25T14:52:13.099Z
+Stopped at: Completed 04-checkout-06-PLAN.md
 Resume file: None
