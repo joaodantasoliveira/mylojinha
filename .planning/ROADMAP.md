@@ -44,11 +44,20 @@ Plans:
   2. Admin creates/edits/deletes a product with variants (size/color, independent stock per variation), uploads and reorders multiple images with a chosen cover photo, and sees a visual low-stock alert per variant.
   3. Admin creates categories/subcategories and thematic collections, and edits theme (colors, font, logo, favicon), banners (with scheduling), and home layout sections — with changes visible on the storefront without a deploy.
   4. Admin views the order list and detail (items, customer, address, payment method), updates order status and adds a tracking code, views a customer list with order history, creates coupons (%, fixed, free shipping) with validity/minimum rules, configures fixed shipping rates by region/CEP range, sets pixel IDs (Meta/GA4/TikTok), and views dashboard metrics (sales day/month, AOV, top products, pending orders).
-**Plans**: TBD
+**Plans**: 10 plans
 **UI hint**: yes
 
 Plans:
-- [ ] 02-01: TBD
+- [ ] 02-01-PLAN.md — Better Auth setup + middleware + admin shell (sidebar/topbar, blue-600 accent)
+- [ ] 02-02-PLAN.md — Cloudflare R2 presigned-upload infrastructure (shared by products/theme/banners)
+- [ ] 02-03-PLAN.md — Product CRUD + variants (independent stock, low-stock alert)
+- [ ] 02-04-PLAN.md — Product image upload, drag-reorder, cover photo
+- [ ] 02-05-PLAN.md — Categories/subcategories + thematic collections
+- [ ] 02-06-PLAN.md — Coupons (%/fixed/free-shipping) + fixed shipping rules by CEP range
+- [ ] 02-07-PLAN.md — Order list/detail/status+tracking + customer list
+- [ ] 02-08-PLAN.md — Pixel IDs (Meta/GA4/TikTok) + dashboard metrics
+- [ ] 02-09-PLAN.md — Theme editor (colors/font/logo/favicon) with live preview
+- [ ] 02-10-PLAN.md — Banner editor (scheduling) + home layout section composer
 
 ### Phase 3: Storefront
 **Goal**: A customer can browse the store, discover products, and build a cart on a fast, mobile-first experience, fully driven by admin-configured data and appearance.
