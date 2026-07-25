@@ -31,7 +31,9 @@ export type ProductInput = z.infer<typeof productSchema>;
 
 /**
  * Variant validation schema — one per ProductVariant row (size/color
- * combination with independent stock).
+ * combination with independent stock). priceCents is nullable — when
+ * absent, falls back to the parent product's basePriceCents (per
+ * ARCHITECTURE.md).
  */
 export const variantSchema = z.object({
   size: z.string().optional().nullable(),
