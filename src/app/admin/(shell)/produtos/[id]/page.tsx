@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { prisma } from "@/server/db/prisma";
 import { ProductForm } from "@/components/admin/product-form";
 import { VariantTable } from "@/components/admin/variant-table";
+import { ProductImageUploader } from "@/components/admin/product-image-uploader";
 
 export default async function EditarProdutoPage({
   params,
@@ -16,6 +17,7 @@ export default async function EditarProdutoPage({
       include: {
         variants: { orderBy: { createdAt: "asc" } },
         categories: { include: { category: true } },
+        images: { orderBy: { sortOrder: "asc" } },
       },
     }),
     prisma.category.findMany({
@@ -46,7 +48,7 @@ export default async function EditarProdutoPage({
         <h2 className="text-[18px] font-semibold leading-[1.2] text-[var(--foreground)]">
           Imagens
         </h2>
-        <div>{/* wired in plan 02-04 */}</div>
+        <ProductImageUploader productId={product.id} images={product.images} />
       </div>
     </div>
   );
