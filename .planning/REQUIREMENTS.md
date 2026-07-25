@@ -33,13 +33,13 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Pedidos (ORDER)
 
-- [ ] **ORDER-01**: Admin visualiza lista de pedidos com status (aguardando pagamento, pago, em separação, enviado, entregue, cancelado)
-- [ ] **ORDER-02**: Admin visualiza detalhe do pedido (itens, cliente, endereço, forma de pagamento)
-- [ ] **ORDER-03**: Admin pode atualizar status do pedido manualmente e adicionar código de rastreio
+- [x] **ORDER-01**: Admin visualiza lista de pedidos com status (aguardando pagamento, pago, em separação, enviado, entregue, cancelado)
+- [x] **ORDER-02**: Admin visualiza detalhe do pedido (itens, cliente, endereço, forma de pagamento)
+- [x] **ORDER-03**: Admin pode atualizar status do pedido manualmente e adicionar código de rastreio
 
 ### Clientes (CUST)
 
-- [ ] **CUST-01**: Admin visualiza lista de clientes (originados do checkout como convidado) com histórico de pedidos
+- [x] **CUST-01**: Admin visualiza lista de clientes (originados do checkout como convidado) com histórico de pedidos
 
 ### Cupons (COUP)
 
@@ -148,10 +148,10 @@ Which phases cover which requirements. Filled during roadmap creation.
 | THEME-01 | Phase 2 | Pending |
 | THEME-02 | Phase 2 | Pending |
 | THEME-03 | Phase 2 | Pending |
-| ORDER-01 | Phase 2 | Pending |
-| ORDER-02 | Phase 2 | Pending |
-| ORDER-03 | Phase 2 | Pending |
-| CUST-01 | Phase 2 | Pending |
+| ORDER-01 | Phase 2 | Complete |
+| ORDER-02 | Phase 2 | Complete |
+| ORDER-03 | Phase 2 | Complete |
+| CUST-01 | Phase 2 | Complete |
 | COUP-01 | Phase 2 | Complete |
 | SHIP-01 | Phase 2 | Complete |
 | PIXEL-01 | Phase 2 | Pending |

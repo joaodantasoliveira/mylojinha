@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 02-06-PLAN.md (Coupons & Shipping Rules)
-last_updated: "2026-07-25T02:55:13.633Z"
+stopped_at: Completed 02-07-PLAN.md (Orders & Customers)
+last_updated: "2026-07-25T03:08:08.922Z"
 last_activity: 2026-07-25
 progress:
   total_phases: 4
   completed_phases: 1
   total_plans: 13
-  completed_plans: 8
+  completed_plans: 9
   percent: 25
 ---
 
@@ -26,11 +26,11 @@ See: .planning/PROJECT.md (updated 2026-07-24)
 ## Current Position
 
 Phase: 02 (Admin Panel) — EXECUTING
-Plan: 5 of 10
+Plan: 6 of 10
 Status: Ready to execute
 Last activity: 2026-07-25
 
-Progress: [██████░░░░] 62%
+Progress: [███████░░░] 69%
 
 ## Performance Metrics
 
@@ -60,6 +60,7 @@ Progress: [██████░░░░] 62%
 | Phase 02 P03 | 40min | 3 tasks | 25 files |
 | Phase 02 P05 | 30min | 2 tasks | 8 files |
 | Phase 02 P06 | 35min | 2 tasks | 19 files |
+| Phase 02 P07 | 25min | 2 tasks | 8 files |
 
 ## Accumulated Context
 
@@ -84,6 +85,8 @@ Recent decisions affecting current work:
 - [Phase 02-05]: Added /admin/categorias/nova, /admin/categorias/[id], /admin/colecoes/nova, /admin/colecoes/[id] create/edit routes beyond the plan's explicit file list — Mirrors the create/edit page split established by plan 02-03's product CRUD; CategoryForm/CollectionForm need real routes to save via router.push (Rule 2 - missing critical functionality)
 - [Phase 02-06]: Added /admin/cupons/novo, /admin/cupons/[id], /admin/frete/novo, /admin/frete/[id] create/edit routes beyond the plan's explicit file list — mirrors the create/edit page split established by plans 02-03/02-05 (Rule 2 - missing critical functionality)
 - [Phase 02-06]: Validity window built as two independent single-date Popover+Calendar pickers (startsAt/expiresAt) rather than DayPicker range mode — simpler to bind to two separate react-hook-form fields
+- [Phase 02-07]: /admin/pedidos accepts an optional ?customerId= filter wired from the customer list order-count link, so CUST-01's order-history requirement is satisfied without a dedicated customer-detail page
+- [Phase 02-07]: ORDER_STATUS_TRANSITIONS is exported as an advisory-only map, not enforced server-side, since updateOrderStatus is the manual admin-override path distinct from the future Phase 4 webhook handler
 
 ### Pending Todos
 
@@ -104,6 +107,6 @@ Items acknowledged and carried forward from previous milestone close:
 
 ## Session Continuity
 
-Last session: 2026-07-25T02:55:13.592Z
-Stopped at: Completed 02-06-PLAN.md (Coupons & Shipping Rules)
+Last session: 2026-07-25T03:08:08.884Z
+Stopped at: Completed 02-07-PLAN.md (Orders & Customers)
 Resume file: None
