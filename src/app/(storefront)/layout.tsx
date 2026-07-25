@@ -1,8 +1,11 @@
 import "server-only";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { getThemeSettings } from "@/server/theme/update-theme";
+import { getActiveFreeShippingThreshold } from "@/server/storefront/shipping";
 import { Header } from "@/components/storefront/header";
 import { Footer } from "@/components/storefront/footer";
+import { CartDrawer } from "@/components/storefront/cart-drawer";
+import { Toaster } from "@/components/ui/sonner";
 
 // "geist" maps back to the root layout's own --font-sans var (see
 // src/app/layout.tsx) rather than a separate --font-geist var, since Geist
@@ -14,7 +17,10 @@ const FONT_VAR_MAP = {
 } as const;
 
 export default async function StorefrontLayout({ children }: { children: React.ReactNode }) {
-  const theme = await getThemeSettings();
+  const [theme, freeShippingThresholdCents] = await Promise.all([
+    getThemeSettings(),
+    getActiveFreeShippingThreshold(),
+  ]);
   return (
     <NuqsAdapter>
       <div
@@ -31,6 +37,8 @@ export default async function StorefrontLayout({ children }: { children: React.R
         <Header logoUrl={theme.logoUrl || null} />
         <main className="flex-1">{children}</main>
         <Footer />
+        <CartDrawer freeShippingThresholdCents={freeShippingThresholdCents} />
+        <Toaster />
       </div>
     </NuqsAdapter>
   );
