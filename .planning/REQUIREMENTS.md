@@ -22,8 +22,8 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Categorias e Vitrines (CAT)
 
-- [ ] **CAT-01**: Admin pode criar/editar categorias e subcategorias
-- [ ] **CAT-02**: Admin pode criar coleções/vitrines temáticas (ex: "Ofertas da semana") associando produtos
+- [x] **CAT-01**: Admin pode criar/editar categorias e subcategorias
+- [x] **CAT-02**: Admin pode criar coleções/vitrines temáticas (ex: "Ofertas da semana") associando produtos
 
 ### Tema e Layout (THEME)
 
@@ -143,8 +143,8 @@ Which phases cover which requirements. Filled during roadmap creation.
 | PROD-02 | Phase 2 | Complete |
 | PROD-03 | Phase 2 | Complete |
 | PROD-04 | Phase 2 | Complete |
-| CAT-01 | Phase 2 | Pending |
-| CAT-02 | Phase 2 | Pending |
+| CAT-01 | Phase 2 | Complete |
+| CAT-02 | Phase 2 | Complete |
 | THEME-01 | Phase 2 | Pending |
 | THEME-02 | Phase 2 | Pending |
 | THEME-03 | Phase 2 | Pending |
