@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { formatMoneyBRL } from "@/lib/format";
@@ -8,6 +8,7 @@ import { useCartStore } from "@/store/cart-store";
 import { VariantSelector, resolveVariant } from "@/components/storefront/variant-selector";
 import { StickyCtaBar } from "@/components/storefront/sticky-cta-bar";
 import type { StorefrontProductDetail } from "@/server/storefront/products";
+import { trackAddToCart, trackViewContent } from "@/lib/pixels/pixel-events";
 
 type Variant = StorefrontProductDetail["variants"][number];
 type Mode = "cart" | "buy-now";
@@ -29,6 +30,11 @@ export function PdpInteractive({ product }: { product: StorefrontProductDetail }
 
   const hasVariants = product.variants.length > 0;
   const activePriceCents = selectedVariant?.priceCents ?? product.basePriceCents;
+
+  useEffect(() => {
+    trackViewContent({ id: product.id, title: product.title, priceCents: product.basePriceCents });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [product.id]);
 
   function handleAdd(mode: Mode) {
     if (hasVariants && !selectedVariant) {
@@ -52,6 +58,12 @@ export function PdpInteractive({ product }: { product: StorefrontProductDetail }
       imageUrl: product.imageUrl,
       unitPriceCents: selectedVariant?.priceCents ?? product.basePriceCents,
       maxStock: selectedVariant?.stock ?? 0,
+    });
+    trackAddToCart({
+      id: selectedVariant?.id ?? product.id,
+      title: product.title,
+      priceCents: selectedVariant?.priceCents ?? product.basePriceCents,
+      quantity: 1,
     });
     toast.success(`${product.title} adicionado ao carrinho`);
 
