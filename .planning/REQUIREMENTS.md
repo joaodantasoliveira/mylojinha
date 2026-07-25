@@ -88,7 +88,7 @@ Requirements for initial release. Each maps to roadmap phases.
 ### Performance e CRO (CRO)
 
 - [ ] **CRO-01**: Loja é mobile-first e responsiva em todas as páginas do fluxo de compra
-- [ ] **CRO-02**: Imagens são otimizadas (WebP/AVIF) com lazy loading
+- [x] **CRO-02**: Imagens são otimizadas (WebP/AVIF) com lazy loading
 - [ ] **CRO-03**: Barra fixa de "adicionar ao carrinho"/"comprar agora" visível no mobile durante rolagem na PDP
 
 ## v2 Requirements
@@ -164,7 +164,7 @@ Which phases cover which requirements. Filled during roadmap creation.
 | CART-01 | Phase 3 | Pending |
 | CART-02 | Phase 3 | Pending |
 | CRO-01 | Phase 3 | Pending |
-| CRO-02 | Phase 3 | Pending |
+| CRO-02 | Phase 3 | Complete |
 | CRO-03 | Phase 3 | Pending |
 | COUP-02 | Phase 4 | Pending |
 | SHIP-02 | Phase 4 | Pending |

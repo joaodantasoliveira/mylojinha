@@ -72,7 +72,7 @@ Plans:
 **UI hint**: yes
 
 Plans:
-- [ ] 03-01-PLAN.md — Storefront foundation: layout/header/footer, runtime theme CSS-var injection, R2 image domain whitelist, ProductCard, cart Zustand store, product read-query layer
+- [x] 03-01-PLAN.md — Storefront foundation: layout/header/footer, runtime theme CSS-var injection, R2 image domain whitelist, ProductCard, cart Zustand store, product read-query layer
 - [ ] 03-02-PLAN.md — Home page: admin banner, filterable/sortable product grid, admin-composed home sections
 - [ ] 03-03-PLAN.md — PDP: gallery, variant selector, price, add-to-cart/buy-now CTAs, sticky mobile bar, related products
 - [ ] 03-04-PLAN.md — Cart drawer + full page + free-shipping bar + /checkout stub handoff
@@ -101,5 +101,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 |-------|----------------|--------|-----------|
 | 1. Schema & Foundation | 3/3 | Complete   | 2026-07-24 |
 | 2. Admin Panel | 10/10 | Complete   | 2026-07-25 |
-| 3. Storefront | 0/4 | Not started | - |
+| 3. Storefront | 1/4 | In Progress|  |
 | 4. Checkout | 0/TBD | Not started | - |
