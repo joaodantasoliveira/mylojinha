@@ -80,16 +80,16 @@ Runtime font-family (from `store_settings.theme.fontFamily`, `next/font`-preload
 | Role | Size | Weight | Line Height |
 |------|------|--------|-------------|
 | Body | 16px | 400 (regular) | 1.5 |
-| Label | 13px | 500 (medium) | 1.3 |
+| Label | 13px | 600 (semibold) | 1.3 |
 | Heading | 22px | 600 (semibold) | 1.2 |
-| Display | 32px | 700 (bold) | 1.15 |
+| Display | 32px | 600 (semibold) | 1.15 |
 
-**Decision — 4 sizes, 3 weights (exception to the 2-weight admin default), base 16px not 14px:** This is a marketing/conversion surface read by first-time customers on mobile, not an internal power-user tool — 16px body is the accessibility- and readability-correct default for public-facing storefronts (prevents iOS auto-zoom-on-input-focus below 16px, a well-known mobile web pitfall for the checkout-adjacent CEP/quantity inputs coming in Phase 4). A third weight (500/medium) is added specifically for the **Label** role — variant option labels, filter/sort labels, badge text, breadcrumbs, and form field labels — small-size (13px) microcopy where 400 reads as too thin to scan quickly at that size and 600 is visually heavier than these secondary UI elements should be. Price itself does NOT use this third weight — price emphasis is handled entirely by the existing Display (32px/700) and Heading (22px/600) roles per the Price Typography note below, so the weight exception is scoped strictly to small-size label/badge legibility, not price.
+**Decision — 4 sizes, 2 weights (matches the admin's 2-weight default), base 16px not 14px:** This is a marketing/conversion surface read by first-time customers on mobile, not an internal power-user tool — 16px body is the accessibility- and readability-correct default for public-facing storefronts (prevents iOS auto-zoom-on-input-focus below 16px, a well-known mobile web pitfall for the checkout-adjacent CEP/quantity inputs coming in Phase 4). Only 2 weights are used: 400 (regular) for Body, and a single 600 (semibold) for every emphasis role (Label, Heading, Display) — hierarchy between those three is carried entirely by size (13/22/32px), not by weight, so there is no 3rd or 4th distinct weight value anywhere in the scale.
 
 Usage mapping:
-- **Display** (32px/700): PDP product title, home hero banner headline (when banner has no custom image-baked text), page-level section headings ("Mais vendidos", "Lançamentos", "Ofertas").
+- **Display** (32px/600): PDP product title, home hero banner headline (when banner has no custom image-baked text), page-level section headings ("Mais vendidos", "Lançamentos", "Ofertas").
 - **Heading** (22px/600): product card title (PDP grid), category page title, cart page title, section sub-headings ("Produtos relacionados").
-- **Label** (13px/500): variant option labels ("Tamanho", "Cor"), filter/sort labels, badge text ("Frete grátis", "Últimas unidades"), breadcrumbs, form field labels reused from checkout-adjacent components.
+- **Label** (13px/600): variant option labels ("Tamanho", "Cor"), filter/sort labels, badge text ("Frete grátis", "Últimas unidades"), breadcrumbs, form field labels reused from checkout-adjacent components.
 - **Body** (16px/400): product descriptions, cart line-item details, all paragraph copy, button labels, input text.
 
 **Price typography (explicit, since price is the single highest-conversion-impact text element on the page):** current price uses **Display** size/weight in `var(--color-cta)` or a fixed dark neutral (never gray) on PDP; grid card price uses **Heading** size/weight. Compare-at (original) price is always **Body** size, `line-through`, muted-gray (`--muted-foreground`), positioned immediately before/above the current price — never separated by other content, so the discount is scannable in one glance (PDP-01).
