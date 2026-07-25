@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 04-02-PLAN.md
-last_updated: "2026-07-25T09:42:37.895Z"
+stopped_at: Completed 04-03-PLAN.md
+last_updated: "2026-07-25T10:11:26.048Z"
 last_activity: 2026-07-25
 progress:
   total_phases: 4
   completed_phases: 3
   total_plans: 24
-  completed_plans: 19
+  completed_plans: 20
   percent: 75
 ---
 
@@ -26,11 +26,11 @@ See: .planning/PROJECT.md (updated 2026-07-24)
 ## Current Position
 
 Phase: 04 (Checkout) — IN PROGRESS
-Plan: 2 of 7 (04-01 complete — PaymentProvider interface + MockAdapter)
+Plan: 3 of 7 (04-01 complete — PaymentProvider interface + MockAdapter)
 Status: Ready to execute
 Last activity: 2026-07-25
 
-Progress: [████████░░] 79%
+Progress: [████████░░] 83%
 
 ## Performance Metrics
 
@@ -71,6 +71,7 @@ Progress: [████████░░] 79%
 | Phase 03 P04 | 25min | 2 tasks | 9 files |
 | Phase 04 P01 | 25min | 2 tasks | 5 files |
 | Phase 04 P02 | 26min | 2 tasks | 8 files |
+| Phase 04 P03 | 20min | 1 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -117,6 +118,8 @@ Recent decisions affecting current work:
 - [Phase 04-01]: NormalizedPaymentStatus includes expired even though the DB PaymentStatus enum does not; later plans must map expired -> rejected at the persistence boundary while the UI derives expired independently from PixCharge.expiresAt
 - [Phase 04-02]: server-only package installed and aliased to a Vitest no-op stub since Next's bundler-level resolution of bare 'server-only' imports doesn't apply under plain Vitest/Node resolution
 - [Phase 04-02]: validateCoupon accepts an optional Prisma tx client param so it can be reused atomically inside 04-03's order-creation transaction
+- [Phase ?]: [Phase 04-03]: mapNormalizedToDbStatus lives in create-order.ts, exported for plan 04-06's webhook handler to reuse directly rather than a new shared file
+- [Phase ?]: [Phase 04-03]: ORDER_STATUS_FORWARD_MAP is a new strict sibling to Phase 2's advisory-only ORDER_STATUS_TRANSITIONS; the Phase 2 admin map was left unmodified
 
 ### Pending Todos
 
@@ -137,6 +140,6 @@ Items acknowledged and carried forward from previous milestone close:
 
 ## Session Continuity
 
-Last session: 2026-07-25T09:42:37.217Z
-Stopped at: Completed 04-02-PLAN.md
+Last session: 2026-07-25T10:11:25.307Z
+Stopped at: Completed 04-03-PLAN.md
 Resume file: None
