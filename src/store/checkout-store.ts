@@ -50,6 +50,12 @@ interface CheckoutState {
   coupon: CheckoutCoupon | null;
   paymentMethod: CheckoutPaymentMethod | null;
   installments: number;
+  /** Tokenized card credential (never the raw card number/CVV — see
+   * src/lib/mock-tokenize.ts) captured on the pagamento step's submit for
+   * card payments, consumed once by revisao-form.tsx's submit and cleared
+   * on any retry that needs a fresh token. Additive field introduced in
+   * plan 04-05 — plan 04-04's store shape is otherwise unchanged. */
+  cardToken: string | null;
   orderId: string | null;
   setCustomer: (c: CheckoutCustomer) => void;
   setAddress: (a: CheckoutAddress) => void;
@@ -57,6 +63,7 @@ interface CheckoutState {
   setCoupon: (c: CheckoutCoupon | null) => void;
   setPaymentMethod: (m: CheckoutPaymentMethod) => void;
   setInstallments: (n: number) => void;
+  setCardToken: (t: string | null) => void;
   setOrderId: (id: string) => void;
   reset: () => void;
 }
@@ -68,6 +75,7 @@ const initialState = {
   coupon: null,
   paymentMethod: null,
   installments: 1,
+  cardToken: null,
   orderId: null,
 } satisfies Partial<CheckoutState>;
 
@@ -81,6 +89,7 @@ export const useCheckoutStore = create<CheckoutState>()(
       setCoupon: (coupon) => set({ coupon }),
       setPaymentMethod: (paymentMethod) => set({ paymentMethod }),
       setInstallments: (installments) => set({ installments }),
+      setCardToken: (cardToken) => set({ cardToken }),
       setOrderId: (orderId) => set({ orderId }),
       reset: () => set({ ...initialState }),
     }),
