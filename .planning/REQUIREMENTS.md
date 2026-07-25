@@ -9,9 +9,9 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Autenticação (AUTH)
 
-- [ ] **AUTH-01**: Dono da loja consegue fazer login no painel admin (`/admin`) com Better Auth
-- [ ] **AUTH-02**: Rotas de admin são protegidas — usuário não autenticado é redirecionado para login
-- [ ] **AUTH-03**: Sessão do admin persiste entre navegações/refresh
+- [x] **AUTH-01**: Dono da loja consegue fazer login no painel admin (`/admin`) com Better Auth
+- [x] **AUTH-02**: Rotas de admin são protegidas — usuário não autenticado é redirecionado para login
+- [x] **AUTH-03**: Sessão do admin persiste entre navegações/refresh
 
 ### Produtos (PROD)
 
@@ -136,9 +136,9 @@ Which phases cover which requirements. Filled during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| AUTH-01 | Phase 2 | Pending |
-| AUTH-02 | Phase 2 | Pending |
-| AUTH-03 | Phase 2 | Pending |
+| AUTH-01 | Phase 2 | Complete |
+| AUTH-02 | Phase 2 | Complete |
+| AUTH-03 | Phase 2 | Complete |
 | PROD-01 | Phase 2 | Pending |
 | PROD-02 | Phase 2 | Pending |
 | PROD-03 | Phase 2 | Pending |

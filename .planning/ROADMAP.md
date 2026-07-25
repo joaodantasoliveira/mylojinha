@@ -48,7 +48,7 @@ Plans:
 **UI hint**: yes
 
 Plans:
-- [ ] 02-01-PLAN.md — Better Auth setup + middleware + admin shell (sidebar/topbar, blue-600 accent)
+- [x] 02-01-PLAN.md — Better Auth setup + middleware + admin shell (sidebar/topbar, blue-600 accent)
 - [ ] 02-02-PLAN.md — Cloudflare R2 presigned-upload infrastructure (shared by products/theme/banners)
 - [ ] 02-03-PLAN.md — Product CRUD + variants (independent stock, low-stock alert)
 - [ ] 02-04-PLAN.md — Product image upload, drag-reorder, cover photo
@@ -97,6 +97,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Schema & Foundation | 3/3 | Complete   | 2026-07-24 |
-| 2. Admin Panel | 0/TBD | Not started | - |
+| 2. Admin Panel | 1/10 | In Progress|  |
 | 3. Storefront | 0/TBD | Not started | - |
 | 4. Checkout | 0/TBD | Not started | - |

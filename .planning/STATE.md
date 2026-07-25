@@ -2,15 +2,15 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: verifying
-stopped_at: Completed 01-03-PLAN.md (Phase 01 complete, ready for verification)
-last_updated: "2026-07-24T20:20:18.504Z"
-last_activity: 2026-07-24
+status: executing
+stopped_at: Completed 02-01-PLAN.md (Better Auth + admin shell)
+last_updated: "2026-07-25T00:38:21.070Z"
+last_activity: 2026-07-25
 progress:
   total_phases: 4
   completed_phases: 1
-  total_plans: 3
-  completed_plans: 3
+  total_plans: 13
+  completed_plans: 4
   percent: 25
 ---
 
@@ -21,16 +21,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-07-24)
 
 **Core value:** O dono da loja consegue cadastrar produtos e configurar a aparência da loja sem tocar em código, e o cliente consegue completar uma compra do zero até o pagamento (Pix ou cartão) dentro do próprio site, sem fricção.
-**Current focus:** Phase 01 — Schema & Foundation
+**Current focus:** Phase 02 — Admin Panel
 
 ## Current Position
 
-Phase: 01 (Schema & Foundation) — EXECUTING
-Plan: 3 of 3
-Status: Phase complete — ready for verification
-Last activity: 2026-07-24
+Phase: 02 (Admin Panel) — EXECUTING
+Plan: 1 of 10
+Status: Ready to execute
+Last activity: 2026-07-25
 
-Progress: [██████████] 100%
+Progress: [███░░░░░░░] 31%
 
 ## Performance Metrics
 
@@ -55,6 +55,7 @@ Progress: [██████████] 100%
 | Phase 01 P01 | 20min | 3 tasks | 12 files |
 | Phase 01 P02 | 15min | 2 tasks | 2 files |
 | Phase 01 P03 | 8min | 3 tasks | 5 files |
+| Phase 02 P01 | 45min | 3 tasks | 22 files |
 
 ## Accumulated Context
 
@@ -71,6 +72,8 @@ Recent decisions affecting current work:
 - [Phase 01-02]: Prisma 7 config-based CLI reads seed command from prisma.config.ts migrations.seed field, not package.json prisma.seed — Task 2 npx prisma db seed failed until migrations.seed was added to prisma.config.ts
 - [Phase 01-03]: revalidateTag(tag, { expire: 0 }) used instead of single-arg form — Next.js 16 requires a second profile argument to revalidateTag; { expire: 0 } gives immediate-expiration semantics needed for write-then-read cache verification
 - [Phase 01-03]: Standalone verification scripts build their own Prisma client instead of importing the app singleton — src/server/db/prisma.ts is guarded by import "server-only", unresolvable outside Next's bundler under plain tsx/node; mirrors the pattern already established by prisma/seed.ts in plan 01-02
+- [Phase 02-01]: Better Auth CLI schema generation run against a temporary standalone config (deleted after use) because auth.ts imports the server-only-guarded Prisma singleton, unresolvable by the CLI's plain Node loader
+- [Phase 02-01]: scripts/create-admin.ts uses its own offline betterAuth instance with disableSignUp: false (never exposed over HTTP) to seed the single admin account; the real app instance (auth.ts) keeps disableSignUp: true
 
 ### Pending Todos
 
@@ -91,6 +94,6 @@ Items acknowledged and carried forward from previous milestone close:
 
 ## Session Continuity
 
-Last session: 2026-07-24T20:20:18.479Z
-Stopped at: Completed 01-03-PLAN.md (Phase 01 complete, ready for verification)
+Last session: 2026-07-25T00:38:20.914Z
+Stopped at: Completed 02-01-PLAN.md (Better Auth + admin shell)
 Resume file: None
