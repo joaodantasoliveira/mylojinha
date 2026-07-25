@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { calculateShippingCost } from "./shipping-cost";
 import { prisma } from "@/server/db/prisma";
 
@@ -11,6 +11,10 @@ vi.mock("@/server/db/prisma", () => ({
 }));
 
 const findManyMock = prisma.shippingRule.findMany as unknown as ReturnType<typeof vi.fn>;
+
+beforeEach(() => {
+  findManyMock.mockReset();
+});
 
 describe("calculateShippingCost", () => {
   it("returns the matching active rule's shipping data for a CEP within its range", async () => {
