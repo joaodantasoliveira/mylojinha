@@ -13,7 +13,7 @@ Minha Loja is built in the exact order requested by the user — schema, then ad
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Schema & Foundation** - Data model, migrations, seed data, and the store-settings cache mechanism that everything else builds on. (completed 2026-07-24)
-- [ ] **Phase 2: Admin Panel** - Dono da loja manages products, catalog, theme/appearance, orders, customers, coupons, shipping, pixels, and dashboard metrics — all without touching code.
+- [x] **Phase 2: Admin Panel** - Dono da loja manages products, catalog, theme/appearance, orders, customers, coupons, shipping, pixels, and dashboard metrics — all without touching code. (completed 2026-07-25)
 - [ ] **Phase 3: Storefront** - Customer browses a fast, mobile-first store (home, PDP, cart) fully driven by admin-configured data.
 - [ ] **Phase 4: Checkout** - Customer completes a purchase end-to-end (Pix/card) through an own, gateway-agnostic checkout with correct order/payment state.
 
@@ -51,7 +51,7 @@ Plans:
 - [x] 02-01-PLAN.md — Better Auth setup + middleware + admin shell (sidebar/topbar, blue-600 accent)
 - [x] 02-02-PLAN.md — Cloudflare R2 presigned-upload infrastructure (shared by products/theme/banners)
 - [x] 02-03-PLAN.md — Product CRUD + variants (independent stock, low-stock alert)
-- [ ] 02-04-PLAN.md — Product image upload, drag-reorder, cover photo
+- [x] 02-04-PLAN.md — Product image upload, drag-reorder, cover photo
 - [x] 02-05-PLAN.md — Categories/subcategories + thematic collections
 - [x] 02-06-PLAN.md — Coupons (%/fixed/free-shipping) + fixed shipping rules by CEP range
 - [x] 02-07-PLAN.md — Order list/detail/status+tracking + customer list
@@ -97,6 +97,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Schema & Foundation | 3/3 | Complete   | 2026-07-24 |
-| 2. Admin Panel | 9/10 | In Progress|  |
+| 2. Admin Panel | 10/10 | Complete   | 2026-07-25 |
 | 3. Storefront | 0/TBD | Not started | - |
 | 4. Checkout | 0/TBD | Not started | - |

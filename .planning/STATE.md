@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: executing
-stopped_at: Completed 02-10-PLAN.md (Banner Editor + Home Layout Composer) — Phase 02 complete
-last_updated: "2026-07-25T03:46:46.179Z"
+status: verifying
+stopped_at: Completed 02-04-PLAN.md (Product Image Upload) — Phase 02 fully complete
+last_updated: "2026-07-25T04:06:34.879Z"
 last_activity: 2026-07-25
 progress:
   total_phases: 4
-  completed_phases: 1
+  completed_phases: 2
   total_plans: 13
-  completed_plans: 12
-  percent: 25
+  completed_plans: 13
+  percent: 50
 ---
 
 # Project State
@@ -27,10 +27,10 @@ See: .planning/PROJECT.md (updated 2026-07-24)
 
 Phase: 02 (Admin Panel) — COMPLETE
 Plan: 10 of 10
-Status: All plans complete
+Status: Phase complete — ready for verification
 Last activity: 2026-07-25
 
-Progress: [█████████░] 92%
+Progress: [██████████] 100%
 
 ## Performance Metrics
 
@@ -64,6 +64,7 @@ Progress: [█████████░] 92%
 | Phase 02 P08 | 20min | 2 tasks | 6 files |
 | Phase 02 P09 | 20min | 2 tasks | 5 files |
 | Phase 02 P10 | 30min | 2 tasks | 12 files |
+| Phase 02 P04 | 20min | 2 tasks | 5 files |
 
 ## Accumulated Context
 
@@ -96,6 +97,7 @@ Recent decisions affecting current work:
 - [Phase 02-10]: Added /admin/aparencia/banners/novo, /admin/aparencia/banners/[id] create/edit routes beyond the plan's explicit file list — mirrors the create/edit page split established by plans 02-05/02-06/02-08 (Rule 2 - missing critical functionality)
 - [Phase 02-10]: Installed @dnd-kit/core, @dnd-kit/sortable, @dnd-kit/utilities (STACK.md-recommended but not yet installed by any prior plan) — required for the home-layout composer's drag-reorder UI, the first reorder surface in the admin panel
 - [Phase 02-10]: Banner scheduling built as two independent single-date Popover+Calendar pickers (startsAt/endsAt), matching the coupon form's validity-window pattern (plan 02-06) rather than a date-time range component
+- [Phase 02-04]: Reused presigned-upload-then-PUT pattern from theme-form.tsx/banner-form.tsx and the already-installed @dnd-kit packages from plan 02-10 for product image upload/reorder — no new upload or drag libraries introduced, only react-easy-crop added for cropping
 
 ### Pending Todos
 
@@ -116,6 +118,6 @@ Items acknowledged and carried forward from previous milestone close:
 
 ## Session Continuity
 
-Last session: 2026-07-25T03:46:46.179Z
-Stopped at: Completed 02-10-PLAN.md (Banner Editor + Home Layout Composer) — Phase 02 complete
+Last session: 2026-07-25T04:06:34.816Z
+Stopped at: Completed 02-04-PLAN.md (Product Image Upload) — Phase 02 fully complete
 Resume file: None
