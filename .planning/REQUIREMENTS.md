@@ -43,12 +43,12 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Cupons (COUP)
 
-- [ ] **COUP-01**: Admin pode criar cupons (% , valor fixo, frete grátis) com validade e valor mínimo de pedido
+- [x] **COUP-01**: Admin pode criar cupons (% , valor fixo, frete grátis) com validade e valor mínimo de pedido
 - [ ] **COUP-02**: Cliente pode aplicar cupom no carrinho/checkout, com validação e recálculo do total feitos no servidor
 
 ### Frete (SHIP)
 
-- [ ] **SHIP-01**: Admin pode configurar frete fixo por região/faixa de CEP
+- [x] **SHIP-01**: Admin pode configurar frete fixo por região/faixa de CEP
 - [ ] **SHIP-02**: Checkout calcula e exibe o valor do frete com base no CEP informado
 
 ### Rastreamento/Pixels (PIXEL)
@@ -152,8 +152,8 @@ Which phases cover which requirements. Filled during roadmap creation.
 | ORDER-02 | Phase 2 | Pending |
 | ORDER-03 | Phase 2 | Pending |
 | CUST-01 | Phase 2 | Pending |
-| COUP-01 | Phase 2 | Pending |
-| SHIP-01 | Phase 2 | Pending |
+| COUP-01 | Phase 2 | Complete |
+| SHIP-01 | Phase 2 | Complete |
 | PIXEL-01 | Phase 2 | Pending |
 | DASH-01 | Phase 2 | Pending |
 | HOME-01 | Phase 3 | Pending |

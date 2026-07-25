@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 02-05-PLAN.md (Categories & Collections CRUD)
-last_updated: "2026-07-25T02:32:49.435Z"
+stopped_at: Completed 02-06-PLAN.md (Coupons & Shipping Rules)
+last_updated: "2026-07-25T02:55:13.633Z"
 last_activity: 2026-07-25
 progress:
   total_phases: 4
   completed_phases: 1
   total_plans: 13
-  completed_plans: 7
+  completed_plans: 8
   percent: 25
 ---
 
@@ -26,11 +26,11 @@ See: .planning/PROJECT.md (updated 2026-07-24)
 ## Current Position
 
 Phase: 02 (Admin Panel) — EXECUTING
-Plan: 4 of 10
+Plan: 5 of 10
 Status: Ready to execute
 Last activity: 2026-07-25
 
-Progress: [█████░░░░░] 54%
+Progress: [██████░░░░] 62%
 
 ## Performance Metrics
 
@@ -59,6 +59,7 @@ Progress: [█████░░░░░] 54%
 | Phase 02 P02 | 25min | 2 tasks | 6 files |
 | Phase 02 P03 | 40min | 3 tasks | 25 files |
 | Phase 02 P05 | 30min | 2 tasks | 8 files |
+| Phase 02 P06 | 35min | 2 tasks | 19 files |
 
 ## Accumulated Context
 
@@ -81,6 +82,8 @@ Recent decisions affecting current work:
 - [Phase 02-03]: isLowStock() lives in src/lib/stock.ts, not src/server/products/variants.ts — a file-level "use server" module can only export async functions, and the client-side variant table needs to import this pure comparison helper directly without pulling Prisma into the browser bundle
 - [Phase 02-03]: Category/status selects use native HTML <select>/checkbox controls instead of the shadcn Select primitive — this repo's shadcn kit wraps Base UI (not Radix), and native controls avoid that integration risk while still satisfying the UI-SPEC form convention
 - [Phase 02-05]: Added /admin/categorias/nova, /admin/categorias/[id], /admin/colecoes/nova, /admin/colecoes/[id] create/edit routes beyond the plan's explicit file list — Mirrors the create/edit page split established by plan 02-03's product CRUD; CategoryForm/CollectionForm need real routes to save via router.push (Rule 2 - missing critical functionality)
+- [Phase 02-06]: Added /admin/cupons/novo, /admin/cupons/[id], /admin/frete/novo, /admin/frete/[id] create/edit routes beyond the plan's explicit file list — mirrors the create/edit page split established by plans 02-03/02-05 (Rule 2 - missing critical functionality)
+- [Phase 02-06]: Validity window built as two independent single-date Popover+Calendar pickers (startsAt/expiresAt) rather than DayPicker range mode — simpler to bind to two separate react-hook-form fields
 
 ### Pending Todos
 
@@ -101,6 +104,6 @@ Items acknowledged and carried forward from previous milestone close:
 
 ## Session Continuity
 
-Last session: 2026-07-25T02:29:12.125Z
-Stopped at: Completed 02-05-PLAN.md (Categories & Collections CRUD)
+Last session: 2026-07-25T02:55:13.592Z
+Stopped at: Completed 02-06-PLAN.md (Coupons & Shipping Rules)
 Resume file: None
