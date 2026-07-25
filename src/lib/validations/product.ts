@@ -14,7 +14,7 @@ export const productSchema = z
     compareAtPriceCents: z.number().int().positive().optional().nullable(),
     sku: z.string().optional().nullable(),
     status: z.enum(["draft", "active", "archived"]),
-    categoryIds: z.array(z.string()).default([]),
+    categoryIds: z.array(z.string()),
   })
   .refine(
     (data) =>
@@ -41,7 +41,7 @@ export const variantSchema = z.object({
   sku: z.string().min(1, "SKU é obrigatório"),
   priceCents: z.number().int().positive().optional().nullable(),
   stock: z.number().int().min(0, "Estoque inválido"),
-  lowStockThreshold: z.number().int().positive().default(5),
+  lowStockThreshold: z.number().int().positive(),
 });
 
 export type VariantInput = z.infer<typeof variantSchema>;

@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { getAdminSession } from "@/server/auth/session";
 import { Sidebar } from "@/components/admin/sidebar";
 import { Topbar } from "@/components/admin/topbar";
+import { Toaster } from "@/components/ui/sonner";
 
 export default async function AdminShellLayout({
   children,
@@ -24,6 +25,7 @@ export default async function AdminShellLayout({
         <Topbar title="Painel" adminEmail={session.user.email} />
         <main className="flex-1 p-6">{children}</main>
       </div>
+      <Toaster />
     </div>
   );
 }

@@ -1,17 +1,12 @@
+"use server";
+
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/server/db/prisma";
 import { getAdminSession } from "@/server/auth/session";
 import { variantSchema, type VariantInput } from "@/lib/validations/product";
 
-/**
- * Single source of truth for the low-stock comparison. Both the variant
- * table UI (this plan) and the dashboard's "N produtos com estoque baixo"
- * count (plan 02-08) must import this instead of reimplementing the
- * comparison.
- */
-export function isLowStock(variant: { stock: number; lowStockThreshold: number }): boolean {
-  return variant.stock <= variant.lowStockThreshold;
-}
+// isLowStock lives in @/lib/stock (not here) because a "use server" file
+// can only export async functions — see src/lib/stock.ts for rationale.
 
 async function assertNoDuplicateVariant(
   productId: string,
