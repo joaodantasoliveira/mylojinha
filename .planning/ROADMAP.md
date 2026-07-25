@@ -87,10 +87,17 @@ Plans:
   3. Customer pays via Pix (QR code + copy-and-paste) or installment credit card through the `PaymentProvider` interface, then lands on a thank-you page whose payment status updates in real time (polling and/or webhook).
   4. The payment webhook updates order status automatically and idempotently — duplicate or out-of-order deliveries do not corrupt state — and stock is decremented atomically (no overselling) as part of order creation.
   5. Standard pixel events (PageView, ViewContent, AddToCart, InitiateCheckout, Purchase) fire automatically across the storefront and checkout flow using the IDs configured in Phase 2.
-**Plans**: TBD
+**Plans**: 7 plans
+**UI hint**: yes
 
 Plans:
-- [ ] 04-01: TBD
+- [ ] 04-01-PLAN.md — PaymentProvider interface + realistic MockAdapter (pending/approved/declined/expired) + provider factory
+- [ ] 04-02-PLAN.md — ViaCEP lookup + shipping cost calculation by CEP range + server-side coupon validation
+- [ ] 04-03-PLAN.md — Atomic order-creation transaction (stock decrement + Order/OrderItem/Payment + PaymentProvider charge)
+- [ ] 04-04-PLAN.md — Checkout shell/stepper + Step 1 Identificação + Step 2 Entrega (CEP autofill + shipping display)
+- [ ] 04-05-PLAN.md — Step 3 Pagamento (method/installments/coupon) + Step 4 Revisão (summary + submit)
+- [ ] 04-06-PLAN.md — Idempotent webhook handler + payment-status polling route + thank-you page (Pix panel, live status)
+- [ ] 04-07-PLAN.md — Pixel events (PageView/ViewContent/AddToCart/InitiateCheckout/Purchase) wired across storefront + checkout
 
 ## Progress
 
@@ -102,4 +109,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | 1. Schema & Foundation | 3/3 | Complete   | 2026-07-24 |
 | 2. Admin Panel | 10/10 | Complete   | 2026-07-25 |
 | 3. Storefront | 4/4 | Complete   | 2026-07-25 |
-| 4. Checkout | 0/TBD | Not started | - |
+| 4. Checkout | 0/7 | Not started | - |
