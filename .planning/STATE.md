@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 04-01-PLAN.md (PaymentProvider interface + MockAdapter)
-last_updated: "2026-07-25T08:58:23.784Z"
+stopped_at: Completed 04-02-PLAN.md
+last_updated: "2026-07-25T09:42:37.895Z"
 last_activity: 2026-07-25
 progress:
   total_phases: 4
   completed_phases: 3
   total_plans: 24
-  completed_plans: 18
+  completed_plans: 19
   percent: 75
 ---
 
@@ -26,11 +26,11 @@ See: .planning/PROJECT.md (updated 2026-07-24)
 ## Current Position
 
 Phase: 04 (Checkout) — IN PROGRESS
-Plan: 1 of 7 (04-01 complete — PaymentProvider interface + MockAdapter)
-Status: Ready to execute next plan
+Plan: 2 of 7 (04-01 complete — PaymentProvider interface + MockAdapter)
+Status: Ready to execute
 Last activity: 2026-07-25
 
-Progress: [████████░░] 75%
+Progress: [████████░░] 79%
 
 ## Performance Metrics
 
@@ -70,6 +70,7 @@ Progress: [████████░░] 75%
 | Phase 03 P03 | 30min | 3 tasks | 8 files |
 | Phase 03 P04 | 25min | 2 tasks | 9 files |
 | Phase 04 P01 | 25min | 2 tasks | 5 files |
+| Phase 04 P02 | 26min | 2 tasks | 8 files |
 
 ## Accumulated Context
 
@@ -114,6 +115,8 @@ Recent decisions affecting current work:
 - [Phase ?]: [Phase 03-04] Coupon application in cart deferred to Phase 4 checkout - not covered by this plan's actual task list despite being mentioned in prior planning notes
 - [Phase 04-01]: Card providerPaymentId encodes its synchronously-decided outcome (mock_card_{approved|rejected}_{epochMs}_{suffix}); getPaymentStatus reads it back verbatim and never re-derives status from elapsed time, preventing a declined card from silently flipping to approved
 - [Phase 04-01]: NormalizedPaymentStatus includes expired even though the DB PaymentStatus enum does not; later plans must map expired -> rejected at the persistence boundary while the UI derives expired independently from PixCharge.expiresAt
+- [Phase 04-02]: server-only package installed and aliased to a Vitest no-op stub since Next's bundler-level resolution of bare 'server-only' imports doesn't apply under plain Vitest/Node resolution
+- [Phase 04-02]: validateCoupon accepts an optional Prisma tx client param so it can be reused atomically inside 04-03's order-creation transaction
 
 ### Pending Todos
 
@@ -134,6 +137,6 @@ Items acknowledged and carried forward from previous milestone close:
 
 ## Session Continuity
 
-Last session: 2026-07-25T08:58:22.950Z
-Stopped at: Completed 04-01-PLAN.md (PaymentProvider interface + MockAdapter)
+Last session: 2026-07-25T09:42:37.217Z
+Stopped at: Completed 04-02-PLAN.md
 Resume file: None
