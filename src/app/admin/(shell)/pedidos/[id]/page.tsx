@@ -30,7 +30,7 @@ type ShippingAddress = {
   neighborhood?: string;
   city?: string;
   state?: string;
-  zipCode?: string;
+  cep?: string;
 };
 
 function isShippingAddress(value: unknown): value is ShippingAddress {
@@ -140,7 +140,7 @@ export default async function PedidoDetailPage({
               <p className="text-[var(--muted-foreground)]">
                 {address.neighborhood ?? "—"} · {address.city ?? "—"}/{address.state ?? "—"}
               </p>
-              <p className="text-[var(--muted-foreground)]">{address.zipCode ?? "—"}</p>
+              <p className="text-[var(--muted-foreground)]">{address.cep ?? "—"}</p>
             </div>
           ) : (
             <p className="text-[14px] text-[var(--muted-foreground)]">
