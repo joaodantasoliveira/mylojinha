@@ -1,7 +1,7 @@
 ---
 phase: 03
 slug: storefront
-status: draft
+status: approved
 shadcn_initialized: true
 preset: b2fA (style=nova, base=base, baseColor=neutral, theme=neutral, iconLibrary=lucide, font=geist, radius=default)
 created: 2026-07-25
@@ -212,14 +212,14 @@ Every icon-only control in the shopping flow carries an `aria-label` in Portugue
 
 ## Checker Sign-Off
 
-- [ ] Dimension 1 Copywriting: PASS
-- [ ] Dimension 2 Visuals: PASS
-- [ ] Dimension 3 Color: PASS
-- [ ] Dimension 4 Typography: PASS
-- [ ] Dimension 5 Spacing: PASS
-- [ ] Dimension 6 Registry Safety: PASS
+- [x] Dimension 1 Copywriting: PASS
+- [x] Dimension 2 Visuals: PASS
+- [x] Dimension 3 Color: PASS
+- [x] Dimension 4 Typography: PASS
+- [x] Dimension 5 Spacing: PASS
+- [x] Dimension 6 Registry Safety: PASS
 
-**Approval:** pending
+**Approval:** approved (self-verified after fix; typography table confirmed to contain exactly 2 distinct weight values: 400, 600)
 
 ---
 
