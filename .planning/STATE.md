@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 03-01-PLAN.md (Storefront Foundation)
-last_updated: "2026-07-25T05:38:38.344Z"
+stopped_at: Completed 03-03-PLAN.md (Product Detail Page)
+last_updated: "2026-07-25T06:23:46.702Z"
 last_activity: 2026-07-25
 progress:
   total_phases: 4
   completed_phases: 2
   total_plans: 17
-  completed_plans: 15
+  completed_plans: 16
   percent: 50
 ---
 
@@ -26,11 +26,11 @@ See: .planning/PROJECT.md (updated 2026-07-24)
 ## Current Position
 
 Phase: 03 (Storefront) — IN PROGRESS
-Plan: 2 of 4 (03-01 complete — Storefront Foundation)
+Plan: 3 of 4 (03-01 complete — Storefront Foundation)
 Status: Ready to execute
 Last activity: 2026-07-25
 
-Progress: [█████████░] 88%
+Progress: [█████████░] 94%
 
 ## Performance Metrics
 
@@ -67,6 +67,7 @@ Progress: [█████████░] 88%
 | Phase 02 P04 | 20min | 2 tasks | 5 files |
 | Phase 03 P01 | 35min | 3 tasks | 9 files |
 | Phase 03 P02 | 45min | 3 tasks | 7 files |
+| Phase 03 P03 | 30min | 3 tasks | 8 files |
 
 ## Accumulated Context
 
@@ -104,6 +105,8 @@ Recent decisions affecting current work:
 - [Phase 03-01]: Installed zustand and nuqs (STACK.md-recommended, not yet installed by any prior phase) for the cart store and future filter/sort URL state
 - [Phase 03-02]: FilterSheet mounted once as a layout sibling (not twice for mobile-trigger + desktop-sidebar) to avoid double-mounting a client component with its own Sheet dialog and nuqs hooks
 - [Phase 03-02]: getHomeSectionsData applies documented, non-fabricated per-type defaults since the admin's home-layout composer (02-10) does not yet capture per-section content config
+- [Phase 03-03]: VariantSelector/resolveVariant made generic over the variant shape so the PDP can pass full StorefrontProductDetail variants (priceCents/sku) through onVariantChange while the pure resolution logic stays testable against a minimal SelectableVariant shape
+- [Phase 03-03]: Comprar agora routes to /checkout per the plan's explicit instruction, a route Phase 4 owns building; no checkout logic implemented in this plan
 
 ### Pending Todos
 
@@ -124,6 +127,6 @@ Items acknowledged and carried forward from previous milestone close:
 
 ## Session Continuity
 
-Last session: 2026-07-25T05:37:14.126Z
-Stopped at: Completed 03-01-PLAN.md (Storefront Foundation)
+Last session: 2026-07-25T06:23:45.990Z
+Stopped at: Completed 03-03-PLAN.md (Product Detail Page)
 Resume file: None

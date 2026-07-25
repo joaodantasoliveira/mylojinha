@@ -67,9 +67,9 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Página de Produto (PDP)
 
-- [ ] **PDP-01**: Cliente visualiza galeria de fotos com zoom, preço com desconto riscado (se houver), seleção de variação e estoque disponível
-- [ ] **PDP-02**: Cliente pode clicar em "Comprar agora" (vai direto pro checkout) ou "Adicionar ao carrinho"
-- [ ] **PDP-03**: Cliente visualiza produtos relacionados
+- [x] **PDP-01**: Cliente visualiza galeria de fotos com zoom, preço com desconto riscado (se houver), seleção de variação e estoque disponível
+- [x] **PDP-02**: Cliente pode clicar em "Comprar agora" (vai direto pro checkout) ou "Adicionar ao carrinho"
+- [x] **PDP-03**: Cliente visualiza produtos relacionados
 
 ### Carrinho (CART)
 
@@ -89,7 +89,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [x] **CRO-01**: Loja é mobile-first e responsiva em todas as páginas do fluxo de compra
 - [x] **CRO-02**: Imagens são otimizadas (WebP/AVIF) com lazy loading
-- [ ] **CRO-03**: Barra fixa de "adicionar ao carrinho"/"comprar agora" visível no mobile durante rolagem na PDP
+- [x] **CRO-03**: Barra fixa de "adicionar ao carrinho"/"comprar agora" visível no mobile durante rolagem na PDP
 
 ## v2 Requirements
 
@@ -158,14 +158,14 @@ Which phases cover which requirements. Filled during roadmap creation.
 | DASH-01 | Phase 2 | Complete |
 | HOME-01 | Phase 3 | Complete |
 | HOME-02 | Phase 3 | Complete |
-| PDP-01 | Phase 3 | Pending |
-| PDP-02 | Phase 3 | Pending |
-| PDP-03 | Phase 3 | Pending |
+| PDP-01 | Phase 3 | Complete |
+| PDP-02 | Phase 3 | Complete |
+| PDP-03 | Phase 3 | Complete |
 | CART-01 | Phase 3 | Pending |
 | CART-02 | Phase 3 | Pending |
 | CRO-01 | Phase 3 | Complete |
 | CRO-02 | Phase 3 | Complete |
-| CRO-03 | Phase 3 | Pending |
+| CRO-03 | Phase 3 | Complete |
 | COUP-02 | Phase 4 | Pending |
 | SHIP-02 | Phase 4 | Pending |
 | CHK-01 | Phase 4 | Pending |
