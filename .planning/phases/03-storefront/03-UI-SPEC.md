@@ -84,7 +84,7 @@ Runtime font-family (from `store_settings.theme.fontFamily`, `next/font`-preload
 | Heading | 22px | 600 (semibold) | 1.2 |
 | Display | 32px | 700 (bold) | 1.15 |
 
-**Decision — 4 sizes, 3 weights (exception to the 2-weight admin default), base 16px not 14px:** This is a marketing/conversion surface read by first-time customers on mobile, not an internal power-user tool — 16px body is the accessibility- and readability-correct default for public-facing storefronts (prevents iOS auto-zoom-on-input-focus below 16px, a well-known mobile web pitfall for the checkout-adjacent CEP/quantity inputs coming in Phase 4). A third weight (500/medium) is added specifically for price emphasis and label microcopy where 400 is too light and 600 is too heavy — common in e-commerce type scales because price legibility at a glance is disproportionately important to conversion.
+**Decision — 4 sizes, 3 weights (exception to the 2-weight admin default), base 16px not 14px:** This is a marketing/conversion surface read by first-time customers on mobile, not an internal power-user tool — 16px body is the accessibility- and readability-correct default for public-facing storefronts (prevents iOS auto-zoom-on-input-focus below 16px, a well-known mobile web pitfall for the checkout-adjacent CEP/quantity inputs coming in Phase 4). A third weight (500/medium) is added specifically for the **Label** role — variant option labels, filter/sort labels, badge text, breadcrumbs, and form field labels — small-size (13px) microcopy where 400 reads as too thin to scan quickly at that size and 600 is visually heavier than these secondary UI elements should be. Price itself does NOT use this third weight — price emphasis is handled entirely by the existing Display (32px/700) and Heading (22px/600) roles per the Price Typography note below, so the weight exception is scoped strictly to small-size label/badge legibility, not price.
 
 Usage mapping:
 - **Display** (32px/700): PDP product title, home hero banner headline (when banner has no custom image-baked text), page-level section headings ("Mais vendidos", "Lançamentos", "Ofertas").
@@ -184,6 +184,20 @@ Every component below is specified mobile-first: the mobile layout is the primar
 - All storefront images use `next/image` with `sizes` tuned per breakpoint (grid card, PDP gallery, thumbnails each declare their own `sizes` string) — never an unconstrained `<img>`.
 - `next/image` handles WebP/AVIF format negotiation automatically per CRO-02; no manual format-switching logic needed.
 - Client JS budget discipline: cart state (Zustand, per STACK.md) is the only global client store; PDP gallery/variant selector are the only "client component islands" on an otherwise server-rendered PDP — everything else (product data, related products, description) renders as Server Components, matching the ARCHITECTURE.md guidance that storefront components "must stay lean for CRO/performance."
+
+### Visual anchor (added per UI-checker recommendation)
+
+- **Home:** the main banner (admin-configured hero image) is the primary focal point, first thing rendered top of page — everything else (grid, sections) is visually subordinate to it.
+- **PDP:** the price block + primary "Adicionar ao carrinho" CTA is the focal point — on mobile this is reinforced by the sticky CTA bar keeping it in view at all times; on desktop the sticky right-column info panel serves the same anchoring role.
+- **Cart:** the "Finalizar compra" CTA, sticky to the bottom of the drawer/summary card, is the focal point of the cart surface.
+
+### Icon-only controls accessibility (added per UI-checker recommendation)
+
+Every icon-only control in the shopping flow carries an `aria-label` in Portuguese matching its action, since no visible text label is shown next to the icon:
+- Cart line-item remove icon: `aria-label="Remover item do carrinho"`
+- Quantity stepper buttons: `aria-label="Diminuir quantidade"` / `aria-label="Aumentar quantidade"`
+- Filter chip icons (when icon-only, e.g. a close/clear-filter "x"): `aria-label="Remover filtro"`
+- Cart drawer trigger (header icon): `aria-label="Abrir carrinho"`
 
 ---
 
