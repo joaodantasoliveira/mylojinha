@@ -54,7 +54,7 @@ Requirements for initial release. Each maps to roadmap phases.
 ### Rastreamento/Pixels (PIXEL)
 
 - [x] **PIXEL-01**: Admin pode configurar IDs de Meta Pixel, GA4 e TikTok Pixel pelo painel, sem precisar de deploy
-- [ ] **PIXEL-02**: Eventos padrão (PageView, ViewContent, AddToCart, InitiateCheckout, Purchase) disparam automaticamente na loja e checkout
+- [x] **PIXEL-02**: Eventos padrão (PageView, ViewContent, AddToCart, InitiateCheckout, Purchase) disparam automaticamente na loja e checkout
 
 ### Dashboard (DASH)
 
@@ -174,7 +174,7 @@ Which phases cover which requirements. Filled during roadmap creation.
 | CHK-04 | Phase 4 | Complete |
 | CHK-05 | Phase 4 | Complete |
 | CHK-06 | Phase 4 | Complete |
-| PIXEL-02 | Phase 4 | Pending |
+| PIXEL-02 | Phase 4 | Complete |
 
 **Coverage:**
 - v1 requirements: 39 total (corrected from initial stale count of 33 — recounted directly from the list above during roadmap creation)

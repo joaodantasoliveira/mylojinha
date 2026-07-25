@@ -15,7 +15,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 1: Schema & Foundation** - Data model, migrations, seed data, and the store-settings cache mechanism that everything else builds on. (completed 2026-07-24)
 - [x] **Phase 2: Admin Panel** - Dono da loja manages products, catalog, theme/appearance, orders, customers, coupons, shipping, pixels, and dashboard metrics — all without touching code. (completed 2026-07-25)
 - [x] **Phase 3: Storefront** - Customer browses a fast, mobile-first store (home, PDP, cart) fully driven by admin-configured data. (completed 2026-07-25)
-- [ ] **Phase 4: Checkout** - Customer completes a purchase end-to-end (Pix/card) through an own, gateway-agnostic checkout with correct order/payment state.
+- [x] **Phase 4: Checkout** - Customer completes a purchase end-to-end (Pix/card) through an own, gateway-agnostic checkout with correct order/payment state. (completed 2026-07-25)
 
 ## Phase Details
 
@@ -97,7 +97,7 @@ Plans:
 - [x] 04-04-PLAN.md — Checkout shell/stepper + Step 1 Identificação + Step 2 Entrega (CEP autofill + shipping display)
 - [x] 04-05-PLAN.md — Step 3 Pagamento (method/installments/coupon) + Step 4 Revisão (summary + submit)
 - [x] 04-06-PLAN.md — Idempotent webhook handler + payment-status polling route + thank-you page (Pix panel, live status)
-- [ ] 04-07-PLAN.md — Pixel events (PageView/ViewContent/AddToCart/InitiateCheckout/Purchase) wired across storefront + checkout
+- [x] 04-07-PLAN.md — Pixel events (PageView/ViewContent/AddToCart/InitiateCheckout/Purchase) wired across storefront + checkout
 
 ## Progress
 
@@ -109,4 +109,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | 1. Schema & Foundation | 3/3 | Complete   | 2026-07-24 |
 | 2. Admin Panel | 10/10 | Complete   | 2026-07-25 |
 | 3. Storefront | 4/4 | Complete   | 2026-07-25 |
-| 4. Checkout | 6/7 | In Progress|  |
+| 4. Checkout | 7/7 | Complete   | 2026-07-25 |

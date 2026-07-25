@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 04-checkout-06-PLAN.md
-last_updated: "2026-07-25T14:52:13.148Z"
+stopped_at: Completed 04-checkout-07-PLAN.md
+last_updated: "2026-07-25T15:07:35.989Z"
 last_activity: 2026-07-25
 progress:
   total_phases: 4
-  completed_phases: 3
+  completed_phases: 4
   total_plans: 24
-  completed_plans: 23
-  percent: 75
+  completed_plans: 24
+  percent: 100
 ---
 
 # Project State
@@ -21,16 +21,15 @@ progress:
 See: .planning/PROJECT.md (updated 2026-07-24)
 
 **Core value:** O dono da loja consegue cadastrar produtos e configurar a aparência da loja sem tocar em código, e o cliente consegue completar uma compra do zero até o pagamento (Pix ou cartão) dentro do próprio site, sem fricção.
-**Current focus:** Phase 04 — Checkout
+**Current focus:** v1.0 milestone complete — all 4 phases delivered
 
 ## Current Position
 
-Phase: 04 (Checkout) — IN PROGRESS
-Plan: 6 of 7 (04-01 complete — PaymentProvider interface + MockAdapter)
-Status: Ready to execute
+Phase: 04 (Checkout) — COMPLETE (7 of 7 plans)
+Status: v1.0 roadmap complete — all 4 phases (01-schema-foundation, 02-admin-panel, 03-storefront, 04-checkout) done
 Last activity: 2026-07-25
 
-Progress: [██████████] 96%
+Progress: [██████████] 100%
 
 ## Performance Metrics
 
@@ -75,6 +74,7 @@ Progress: [██████████] 96%
 | Phase 04-checkout P04 | resumed | 3 tasks | 10 files |
 | Phase 04-checkout P05 | 13min | 3 tasks | 11 files |
 | Phase 04-checkout P06 | 35min | 2 tasks | 9 files |
+| Phase 04-checkout P07 | 25min | 3 tasks | 9 files |
 
 ## Accumulated Context
 
@@ -130,6 +130,8 @@ Recent decisions affecting current work:
 - [Phase 04-checkout]: handleWebhookEvent is the single shared idempotent handler (PaymentEvent unique-constraint insert-first, forward-only PaymentStatus map, rawPayload merge-not-overwrite) called by both the webhook route and the reconciliation poll
 - [Phase 04-checkout]: regeneratePixChargeAction reuses the same Payment row for a fresh Pix charge, never creating a new row
 - [Phase 04-checkout]: Added src/components/checkout/obrigado-status.tsx (not in plan's files_modified) as the client state owner the poller's callback-driven architecture required
+- [Phase ?]: [Phase 04-07]: PurchaseTracker mounted inside obrigado-status.tsx (not the Server Component page.tsx) since that client component already owns the live orderStatus state driven by the payment poller's callback
+- [Phase ?]: [Phase 04-07]: Client-side sessionStorage dedupe key per orderId chosen as the v1 Purchase double-count mitigation; server-side Conversions API dedup deferred as documented v1.x scope, not required by PIXEL-02
 
 ### Pending Todos
 
@@ -150,6 +152,6 @@ Items acknowledged and carried forward from previous milestone close:
 
 ## Session Continuity
 
-Last session: 2026-07-25T14:52:13.099Z
-Stopped at: Completed 04-checkout-06-PLAN.md
+Last session: 2026-07-25T15:07:35.869Z
+Stopped at: Completed 04-checkout-07-PLAN.md
 Resume file: None
