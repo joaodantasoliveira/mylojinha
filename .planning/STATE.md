@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: in_progress
-stopped_at: Completed 03-01-PLAN.md (Storefront Foundation) — Phase 03 in progress
-last_updated: "2026-07-25T05:10:00.000Z"
+status: executing
+stopped_at: Completed 03-01-PLAN.md (Storefront Foundation)
+last_updated: "2026-07-25T05:38:38.344Z"
 last_activity: 2026-07-25
 progress:
   total_phases: 4
   completed_phases: 2
   total_plans: 17
   completed_plans: 15
-  percent: 82
+  percent: 50
 ---
 
 # Project State
@@ -26,11 +26,11 @@ See: .planning/PROJECT.md (updated 2026-07-24)
 ## Current Position
 
 Phase: 03 (Storefront) — IN PROGRESS
-Plan: 01 of 4 (03-01 complete — Storefront Foundation)
-Status: In progress
+Plan: 2 of 4 (03-01 complete — Storefront Foundation)
+Status: Ready to execute
 Last activity: 2026-07-25
 
-Progress: [████████░░] 82%
+Progress: [█████████░] 88%
 
 ## Performance Metrics
 
@@ -66,6 +66,7 @@ Progress: [████████░░] 82%
 | Phase 02 P10 | 30min | 2 tasks | 12 files |
 | Phase 02 P04 | 20min | 2 tasks | 5 files |
 | Phase 03 P01 | 35min | 3 tasks | 9 files |
+| Phase 03 P02 | 45min | 3 tasks | 7 files |
 
 ## Accumulated Context
 
@@ -101,6 +102,8 @@ Recent decisions affecting current work:
 - [Phase 02-04]: Reused presigned-upload-then-PUT pattern from theme-form.tsx/banner-form.tsx and the already-installed @dnd-kit packages from plan 02-10 for product image upload/reorder — no new upload or drag libraries introduced, only react-easy-crop added for cropping
 - [Phase 03-01]: Kept Geist's next/font variable as --font-sans (not renamed to --font-geist as the plan's literal code sample suggested) so the admin panel's existing font-sans usage keeps resolving unmodified; storefront's FONT_VAR_MAP geist option maps to var(--font-sans) instead of a duplicate variable — Rule 1 bug-prevention fix in the shared root layout.tsx
 - [Phase 03-01]: Installed zustand and nuqs (STACK.md-recommended, not yet installed by any prior phase) for the cart store and future filter/sort URL state
+- [Phase 03-02]: FilterSheet mounted once as a layout sibling (not twice for mobile-trigger + desktop-sidebar) to avoid double-mounting a client component with its own Sheet dialog and nuqs hooks
+- [Phase 03-02]: getHomeSectionsData applies documented, non-fabricated per-type defaults since the admin's home-layout composer (02-10) does not yet capture per-section content config
 
 ### Pending Todos
 
@@ -121,6 +124,6 @@ Items acknowledged and carried forward from previous milestone close:
 
 ## Session Continuity
 
-Last session: 2026-07-25T05:10:00.000Z
+Last session: 2026-07-25T05:37:14.126Z
 Stopped at: Completed 03-01-PLAN.md (Storefront Foundation)
 Resume file: None

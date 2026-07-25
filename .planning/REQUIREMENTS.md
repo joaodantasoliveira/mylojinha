@@ -62,8 +62,8 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Home da Loja (HOME)
 
-- [ ] **HOME-01**: Cliente visualiza banner principal, grid de produtos com filtros (categoria, preço, tamanho) e ordenação
-- [ ] **HOME-02**: Cliente visualiza seções configuráveis (mais vendidos, lançamentos, ofertas) definidas pelo admin
+- [x] **HOME-01**: Cliente visualiza banner principal, grid de produtos com filtros (categoria, preço, tamanho) e ordenação
+- [x] **HOME-02**: Cliente visualiza seções configuráveis (mais vendidos, lançamentos, ofertas) definidas pelo admin
 
 ### Página de Produto (PDP)
 
@@ -87,7 +87,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Performance e CRO (CRO)
 
-- [ ] **CRO-01**: Loja é mobile-first e responsiva em todas as páginas do fluxo de compra
+- [x] **CRO-01**: Loja é mobile-first e responsiva em todas as páginas do fluxo de compra
 - [x] **CRO-02**: Imagens são otimizadas (WebP/AVIF) com lazy loading
 - [ ] **CRO-03**: Barra fixa de "adicionar ao carrinho"/"comprar agora" visível no mobile durante rolagem na PDP
 
@@ -156,14 +156,14 @@ Which phases cover which requirements. Filled during roadmap creation.
 | SHIP-01 | Phase 2 | Complete |
 | PIXEL-01 | Phase 2 | Complete |
 | DASH-01 | Phase 2 | Complete |
-| HOME-01 | Phase 3 | Pending |
-| HOME-02 | Phase 3 | Pending |
+| HOME-01 | Phase 3 | Complete |
+| HOME-02 | Phase 3 | Complete |
 | PDP-01 | Phase 3 | Pending |
 | PDP-02 | Phase 3 | Pending |
 | PDP-03 | Phase 3 | Pending |
 | CART-01 | Phase 3 | Pending |
 | CART-02 | Phase 3 | Pending |
-| CRO-01 | Phase 3 | Pending |
+| CRO-01 | Phase 3 | Complete |
 | CRO-02 | Phase 3 | Complete |
 | CRO-03 | Phase 3 | Pending |
 | COUP-02 | Phase 4 | Pending |
