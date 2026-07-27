@@ -15,7 +15,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 1: Schema & Foundation** - Data model, migrations, seed data, and the store-settings cache mechanism that everything else builds on. (completed 2026-07-24)
 - [x] **Phase 2: Admin Panel** - Dono da loja manages products, catalog, theme/appearance, orders, customers, coupons, shipping, pixels, and dashboard metrics — all without touching code. (completed 2026-07-25)
 - [x] **Phase 3: Storefront** - Customer browses a fast, mobile-first store (home, PDP, cart) fully driven by admin-configured data. (completed 2026-07-25)
-- [ ] **Phase 3.1: Storefront Visual Redesign** (INSERTED) - Restyle the storefront (built with a generic placeholder look before the niche was defined) into a distinctive, credible, high-converting fashion/apparel visual identity, without touching data-fetching/business logic that already works.
+- [x] **Phase 3.1: Storefront Visual Redesign** (INSERTED) - Restyle the storefront (built with a generic placeholder look before the niche was defined) into a distinctive, credible, high-converting fashion/apparel visual identity, without touching data-fetching/business logic that already works. (completed 2026-07-27)
 - [x] **Phase 4: Checkout** - Customer completes a purchase end-to-end (Pix/card) through an own, gateway-agnostic checkout with correct order/payment state. (completed 2026-07-25)
 
 ## Phase Details
@@ -95,7 +95,7 @@ Plans:
 - [x] 03.1-01-PLAN.md — Foundation: Fraunces --font-serif token, computed-contrast Announcement Strip, shared PaymentTrustLine
 - [x] 03.1-02-PLAN.md — Home page restyle: portrait product cards + hover-swap, editorial spotlight section, Display serif typography
 - [x] 03.1-03-PLAN.md — PDP restyle: portrait gallery, Display serif title/price, size-guide modal, trust line
-- [ ] 03.1-04-PLAN.md — Cart restyle: serif typography, reinforced free-shipping bar, trust line
+- [x] 03.1-04-PLAN.md — Cart restyle: serif typography, reinforced free-shipping bar, trust line
 
 ### Phase 4: Checkout
 **Goal**: A customer can complete a purchase end-to-end (identification through payment confirmation) inside the site, with order and payment state always kept correct and automatically in sync — built on a payment abstraction that can accept a real gateway later without a rewrite.
@@ -130,4 +130,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | 2. Admin Panel | 10/10 | Complete   | 2026-07-25 |
 | 3. Storefront | 4/4 | Complete   | 2026-07-25 |
 | 4. Checkout | 7/7 | Complete   | 2026-07-25 |
-| 3.1 Storefront Visual Redesign | 3/4 | In Progress|  |
+| 3.1 Storefront Visual Redesign | 4/4 | Complete   | 2026-07-27 |

@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: completed
-stopped_at: Completed 03.1-02-PLAN.md
-last_updated: "2026-07-27T18:48:42.369Z"
+stopped_at: Completed 03.1-04-PLAN.md
+last_updated: "2026-07-27T19:21:02.260Z"
 last_activity: 2026-07-27
 progress:
   total_phases: 5
-  completed_phases: 4
+  completed_phases: 5
   total_plans: 28
-  completed_plans: 27
-  percent: 96
+  completed_plans: 28
+  percent: 100
 ---
 
 # Project State
@@ -21,15 +21,15 @@ progress:
 See: .planning/PROJECT.md (updated 2026-07-24)
 
 **Core value:** O dono da loja consegue cadastrar produtos e configurar a aparência da loja sem tocar em código, e o cliente consegue completar uma compra do zero até o pagamento (Pix ou cartão) dentro do próprio site, sem fricção.
-**Current focus:** Phase 3.1 (Storefront Visual Redesign) — Wave 1 foundation + Home restyle (03.1-02) + PDP restyle (03.1-03) complete (3 of 4 plans), Cart (03.1-04) remains in Wave 2
+**Current focus:** Phase 3.1 (Storefront Visual Redesign) — COMPLETE (4 of 4 plans). All phases of milestone v1.0 now complete.
 
 ## Current Position
 
-Phase: 03.1 (Storefront Visual Redesign) — IN PROGRESS (3 of 4 plans)
-Status: Wave 1 (foundation) complete; 03.1-02 (Home restyle) complete; 03.1-03 (PDP: portrait gallery, serif Display typography, size-guide modal, trust line) complete; 03.1-04 (Cart) remains
+Phase: 03.1 (Storefront Visual Redesign) — COMPLETE (4 of 4 plans)
+Status: Wave 1 (foundation) complete; 03.1-02 (Home restyle) complete; 03.1-03 (PDP: portrait gallery, serif Display typography, size-guide modal, trust line) complete; 03.1-04 (Cart: serif typography, reinforced free-shipping bar, trust line near checkout CTA) complete. Milestone v1.0 fully complete — 5/5 phases, 28/28 plans.
 Last activity: 2026-07-27
 
-Progress: [██████████] 96%
+Progress: [██████████] 100%
 
 ## Performance Metrics
 
@@ -78,6 +78,7 @@ Progress: [██████████] 96%
 | Phase 03.1 P01 | 40min | 2 tasks | 8 files |
 | Phase 03.1 P02 | 9min | 3 tasks | 7 files |
 | Phase 03.1 P03 | 12min | 3 tasks | 4 files |
+| Phase 03.1 P04 | 20min | 2 tasks | 5 files |
 
 ## Accumulated Context
 
@@ -138,6 +139,7 @@ Recent decisions affecting current work:
 - [Phase ?]: [Phase 03.1-01]: Named exports used for AnnouncementStrip/PaymentTrustLine/AnnouncementStripClient instead of plan's literal default-export wording, matching existing storefront component convention (Header/Footer/CartDrawer)
 - [Phase 03.1-02]: deriveSecondImageUrl filters the cover image by object reference (matching deriveImageUrl's own no-isCover-fallback selection logic) rather than by id, keeping the two helpers symmetric
 - [Phase 03.1-03]: SizeGuideModal uses a default export (as the plan literally specified), coexisting with PaymentTrustLine's named-export convention from 03.1-01 — both styles now used, matched per source file
+- [Phase 03.1-04]: No deviations — plan executed exactly as written; consumed the existing named-export PaymentTrustLine from 03.1-01 in both cart-drawer.tsx and cart-page-body.tsx, completing Phase 3.1 (Storefront Visual Redesign) and milestone v1.0 (5/5 phases, 28/28 plans)
 
 ### Pending Todos
 
@@ -158,6 +160,6 @@ Items acknowledged and carried forward from previous milestone close:
 
 ## Session Continuity
 
-Last session: 2026-07-27T15:47:00.000Z
-Stopped at: Completed 03.1-03-PLAN.md
+Last session: 2026-07-27T19:21:02.075Z
+Stopped at: Completed 03.1-04-PLAN.md — Phase 3.1 fully complete
 Resume file: None
