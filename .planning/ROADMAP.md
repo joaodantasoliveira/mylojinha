@@ -88,11 +88,14 @@ Plans:
   2. Home page, PDP, and cart are restyled to this new direction while every existing functional behavior (filters, variant selection, add-to-cart, checkout handoff, admin-driven theme colors) keeps working exactly as before.
   3. Trust/credibility elements appropriate to fashion e-commerce are visually reinforced (payment icons, real stock/social-proof signals, professional photography treatment, polished empty/loading states) without fabricating fake signals.
   4. `npx tsc --noEmit` and `npx next build` pass cleanly; no regression in Phase 3/4 tests.
-**Plans**: TBD
+**Plans**: 4 plans
 **UI hint**: yes
 
 Plans:
-- [ ] 03.1-01: TBD
+- [ ] 03.1-01-PLAN.md — Foundation: Fraunces --font-serif token, computed-contrast Announcement Strip, shared PaymentTrustLine
+- [ ] 03.1-02-PLAN.md — Home page restyle: portrait product cards + hover-swap, editorial spotlight section, Display serif typography
+- [ ] 03.1-03-PLAN.md — PDP restyle: portrait gallery, Display serif title/price, size-guide modal, trust line
+- [ ] 03.1-04-PLAN.md — Cart restyle: serif typography, reinforced free-shipping bar, trust line
 
 ### Phase 4: Checkout
 **Goal**: A customer can complete a purchase end-to-end (identification through payment confirmation) inside the site, with order and payment state always kept correct and automatically in sync — built on a payment abstraction that can accept a real gateway later without a rewrite.
