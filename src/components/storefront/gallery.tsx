@@ -42,7 +42,7 @@ export function Gallery({ images, title }: { images: GalleryImage[]; title: stri
       </div>
 
       {/* Desktop main image */}
-      <div className="relative hidden aspect-square w-full overflow-hidden rounded-lg bg-secondary lg:block">
+      <div className="relative hidden aspect-[4/5] w-full overflow-hidden rounded-lg bg-secondary lg:block">
         <Image
           key={images[activeIndex]?.id}
           src={images[activeIndex]?.url ?? images[0]!.url}
@@ -67,7 +67,7 @@ export function Gallery({ images, title }: { images: GalleryImage[]; title: stri
           {images.map((image, index) => (
             <div
               key={image.id}
-              className="relative aspect-square w-full shrink-0 snap-start overflow-hidden bg-secondary"
+              className="relative aspect-[4/5] w-full shrink-0 snap-start overflow-hidden bg-secondary"
             >
               <Image
                 src={image.url}
