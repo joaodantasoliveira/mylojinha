@@ -47,7 +47,7 @@ O dono da loja consegue cadastrar produtos, configurar a aparência da loja (cor
 ## Context
 
 - Tráfego será majoritariamente pago (Meta/Google/TikTok Ads), portanto performance e CRO são prioridades desde o início, não polimento tardio
-- Nicho de produto ainda não definido — o usuário quer uma base genérica que sirva para qualquer categoria de produto físico
+- Nicho definido em 2026-07-27: moda/vestuário (roupas, calçados, acessórios). O storefront (Fase 3) foi construído antes dessa decisão com um visual propositalmente genérico — agora está em processo de redesign visual focado em moda, alta conversão e credibilidade de marca
 - Nome da marca ainda não decidido — usar placeholder configurável via `store_settings`, trocável sem deploy
 - Escala inicial pequena (até ~200 produtos), mas o schema deve suportar crescimento sem retrabalho maior
 - Usuário único administrando a loja (não é um time grande de operação)
