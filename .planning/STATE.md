@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 03.1-01-PLAN.md
-last_updated: "2026-07-27T18:19:36.844Z"
+stopped_at: Completed 03.1-02-PLAN.md
+last_updated: "2026-07-27T18:37:17.938Z"
 last_activity: 2026-07-27
 progress:
   total_phases: 5
   completed_phases: 4
   total_plans: 28
-  completed_plans: 25
-  percent: 89
+  completed_plans: 26
+  percent: 80
 ---
 
 # Project State
@@ -21,15 +21,15 @@ progress:
 See: .planning/PROJECT.md (updated 2026-07-24)
 
 **Core value:** O dono da loja consegue cadastrar produtos e configurar a aparência da loja sem tocar em código, e o cliente consegue completar uma compra do zero até o pagamento (Pix ou cartão) dentro do próprio site, sem fricção.
-**Current focus:** Phase 3.1 (Storefront Visual Redesign) — Wave 1 foundation complete (1 of 4 plans), Wave 2 (Home/PDP/Cart restyles) ready to run in parallel
+**Current focus:** Phase 3.1 (Storefront Visual Redesign) — Wave 1 foundation + Home restyle (03.1-02) complete (2 of 4 plans), PDP (03.1-03) and Cart (03.1-04) remain in Wave 2
 
 ## Current Position
 
-Phase: 03.1 (Storefront Visual Redesign) — IN PROGRESS (1 of 4 plans)
-Status: Wave 1 (foundation: Fraunces --font-serif, Announcement Strip, PaymentTrustLine) complete; Wave 2 (03.1-02/03/04) unblocked
+Phase: 03.1 (Storefront Visual Redesign) — IN PROGRESS (2 of 4 plans)
+Status: Wave 1 (foundation) complete; 03.1-02 (Home restyle: portrait cards, hover-swap, editorial spotlight, serif typography) complete; 03.1-03 (PDP) and 03.1-04 (Cart) remain
 Last activity: 2026-07-27
 
-Progress: [█████████░] 89%
+Progress: [█████████░] 93%
 
 ## Performance Metrics
 
@@ -76,6 +76,7 @@ Progress: [█████████░] 89%
 | Phase 04-checkout P06 | 35min | 2 tasks | 9 files |
 | Phase 04-checkout P07 | 25min | 3 tasks | 9 files |
 | Phase 03.1 P01 | 40min | 2 tasks | 8 files |
+| Phase 03.1 P02 | 9min | 3 tasks | 7 files |
 
 ## Accumulated Context
 
@@ -134,6 +135,7 @@ Recent decisions affecting current work:
 - [Phase ?]: [Phase 04-07]: PurchaseTracker mounted inside obrigado-status.tsx (not the Server Component page.tsx) since that client component already owns the live orderStatus state driven by the payment poller's callback
 - [Phase ?]: [Phase 04-07]: Client-side sessionStorage dedupe key per orderId chosen as the v1 Purchase double-count mitigation; server-side Conversions API dedup deferred as documented v1.x scope, not required by PIXEL-02
 - [Phase ?]: [Phase 03.1-01]: Named exports used for AnnouncementStrip/PaymentTrustLine/AnnouncementStripClient instead of plan's literal default-export wording, matching existing storefront component convention (Header/Footer/CartDrawer)
+- [Phase 03.1-02]: deriveSecondImageUrl filters the cover image by object reference (matching deriveImageUrl's own no-isCover-fallback selection logic) rather than by id, keeping the two helpers symmetric
 
 ### Pending Todos
 
@@ -154,6 +156,6 @@ Items acknowledged and carried forward from previous milestone close:
 
 ## Session Continuity
 
-Last session: 2026-07-27T18:19:36.798Z
-Stopped at: Completed 03.1-01-PLAN.md
+Last session: 2026-07-27T18:37:17.860Z
+Stopped at: Completed 03.1-02-PLAN.md
 Resume file: None
