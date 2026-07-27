@@ -6,6 +6,7 @@ import { useCartStore, cartSubtotalCents } from "@/store/cart-store";
 import { Sheet, SheetContent } from "@/components/ui/sheet";
 import { CartLineItem } from "@/components/storefront/cart-line-item";
 import { FreeShippingBar } from "@/components/storefront/free-shipping-bar";
+import { PaymentTrustLine } from "@/components/storefront/payment-trust-line";
 
 export function CartDrawer({ freeShippingThresholdCents }: { freeShippingThresholdCents: number | null }) {
   const isDrawerOpen = useCartStore((s) => s.isDrawerOpen);
@@ -68,6 +69,7 @@ export function CartDrawer({ freeShippingThresholdCents }: { freeShippingThresho
                 >
                   Finalizar compra
                 </Link>
+                <PaymentTrustLine />
               </div>
             </>
           )}

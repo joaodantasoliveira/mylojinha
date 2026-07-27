@@ -5,6 +5,7 @@ import { formatMoneyBRL } from "@/lib/format";
 import { useCartStore, cartSubtotalCents } from "@/store/cart-store";
 import { CartLineItem } from "@/components/storefront/cart-line-item";
 import { FreeShippingBar } from "@/components/storefront/free-shipping-bar";
+import { PaymentTrustLine } from "@/components/storefront/payment-trust-line";
 
 export function CartPageBody({ freeShippingThresholdCents }: { freeShippingThresholdCents: number | null }) {
   const items = useCartStore((s) => s.items);
@@ -59,6 +60,7 @@ export function CartPageBody({ freeShippingThresholdCents }: { freeShippingThres
         >
           Finalizar compra
         </Link>
+        <PaymentTrustLine />
       </div>
     </div>
   );
