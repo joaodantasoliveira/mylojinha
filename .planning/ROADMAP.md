@@ -15,6 +15,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 1: Schema & Foundation** - Data model, migrations, seed data, and the store-settings cache mechanism that everything else builds on. (completed 2026-07-24)
 - [x] **Phase 2: Admin Panel** - Dono da loja manages products, catalog, theme/appearance, orders, customers, coupons, shipping, pixels, and dashboard metrics — all without touching code. (completed 2026-07-25)
 - [x] **Phase 3: Storefront** - Customer browses a fast, mobile-first store (home, PDP, cart) fully driven by admin-configured data. (completed 2026-07-25)
+- [ ] **Phase 3.1: Storefront Visual Redesign** (INSERTED) - Restyle the storefront (built with a generic placeholder look before the niche was defined) into a distinctive, credible, high-converting fashion/apparel visual identity, without touching data-fetching/business logic that already works.
 - [x] **Phase 4: Checkout** - Customer completes a purchase end-to-end (Pix/card) through an own, gateway-agnostic checkout with correct order/payment state. (completed 2026-07-25)
 
 ## Phase Details
@@ -76,6 +77,22 @@ Plans:
 - [x] 03-02-PLAN.md — Home page: admin banner, filterable/sortable product grid, admin-composed home sections
 - [x] 03-03-PLAN.md — PDP: gallery, variant selector, price, add-to-cart/buy-now CTAs, sticky mobile bar, related products
 - [x] 03-04-PLAN.md — Cart drawer + full page + free-shipping bar + /checkout stub handoff
+
+### Phase 3.1: Storefront Visual Redesign (INSERTED)
+**Goal**: The storefront looks and feels like a distinctive, credible, high-converting fashion/apparel brand — not a generic template — without regressing any working data-fetching, cart, or checkout-handoff logic from Phase 3.
+**Depends on**: Phase 3 (restyles existing components/pages, doesn't rebuild data layer)
+**Requirements**: None new — this is a visual-quality upgrade of HOME-01, HOME-02, PDP-01, PDP-02, PDP-03, CART-01, CART-02, CRO-01 (requirement IDs already satisfied functionally; this phase raises visual/credibility bar, not functional scope)
+**Trigger**: User decision (2026-07-27) — niche defined as moda/vestuário after Phase 3 shipped with a deliberately generic placeholder look; user wants the storefront to look "diferente de tudo" and convert/build credibility.
+**Success Criteria** (what must be TRUE):
+  1. A distinctive fashion-appropriate visual direction (typography, color usage, imagery treatment, layout rhythm) is defined and documented, backed by research on high-converting fashion e-commerce design — not a generic neutral template.
+  2. Home page, PDP, and cart are restyled to this new direction while every existing functional behavior (filters, variant selection, add-to-cart, checkout handoff, admin-driven theme colors) keeps working exactly as before.
+  3. Trust/credibility elements appropriate to fashion e-commerce are visually reinforced (payment icons, real stock/social-proof signals, professional photography treatment, polished empty/loading states) without fabricating fake signals.
+  4. `npx tsc --noEmit` and `npx next build` pass cleanly; no regression in Phase 3/4 tests.
+**Plans**: TBD
+**UI hint**: yes
+
+Plans:
+- [ ] 03.1-01: TBD
 
 ### Phase 4: Checkout
 **Goal**: A customer can complete a purchase end-to-end (identification through payment confirmation) inside the site, with order and payment state always kept correct and automatically in sync — built on a payment abstraction that can accept a real gateway later without a rewrite.
