@@ -11,6 +11,7 @@ import { ProductGrid } from "@/components/storefront/product-grid";
 import { FilterSheet } from "@/components/storefront/filter-sheet";
 import { SortDropdown } from "@/components/storefront/sort-dropdown";
 import { HomeSections } from "@/components/storefront/home-sections";
+import { EditorialSpotlight } from "@/components/storefront/editorial-spotlight";
 
 function toCents(value: string | undefined): number | undefined {
   if (!value) return undefined;
@@ -59,9 +60,16 @@ export default async function HomePage({
     getHomeLayout().then(getHomeSectionsData),
   ]);
 
+  const spotlightSection = sections.find((s) => s.type === "destaque" && s.products.length > 0);
+  const remainingSections = spotlightSection
+    ? sections.filter((s) => s.id !== spotlightSection.id)
+    : sections;
+
   return (
     <div className="flex flex-col">
       <Banner banner={banner} />
+
+      <EditorialSpotlight section={spotlightSection} />
 
       <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-6 px-4 py-6 lg:flex-row lg:gap-8 lg:px-8">
         <FilterSheet categories={categories} sizes={sizes} />
@@ -76,7 +84,7 @@ export default async function HomePage({
       </div>
 
       <div className="mx-auto w-full max-w-[1280px] px-4 lg:px-8">
-        <HomeSections sections={sections} />
+        <HomeSections sections={remainingSections} />
       </div>
     </div>
   );

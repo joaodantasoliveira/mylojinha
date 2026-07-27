@@ -6,7 +6,7 @@ export function ProductGrid({ products }: { products: StorefrontProductCard[] })
   if (products.length === 0) {
     return (
       <div className="flex flex-col items-center gap-2 py-16 text-center">
-        <p className="text-[22px] font-semibold leading-[1.2] text-foreground">
+        <p className="text-[22px] font-serif font-semibold leading-[1.2] text-foreground">
           Nenhum produto encontrado
         </p>
         <p className="text-base leading-[1.5] text-muted-foreground">

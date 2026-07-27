@@ -7,8 +7,13 @@ import type { HomeSectionData } from "@/server/storefront/home";
 function SectionHeader({ title }: { title: string }) {
   return (
     <div className="mb-4 flex items-baseline justify-between">
-      <h2 className="text-[32px] font-semibold leading-[1.15] text-foreground">{title}</h2>
-      <Link href="/" className="text-base leading-[1.5] text-[var(--color-cta)]">
+      <h2 className="text-[40px] lg:text-[56px] font-serif font-semibold leading-[1.05] text-foreground">
+        {title}
+      </h2>
+      <Link
+        href="/"
+        className="relative w-fit text-base leading-[1.5] text-[var(--color-cta)] after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-[var(--color-cta)] after:transition-transform after:duration-300 hover:after:scale-x-100 motion-reduce:after:hidden"
+      >
         Ver todos
       </Link>
     </div>
@@ -40,7 +45,7 @@ async function ProvaSocialStrip() {
   return (
     <div className="flex flex-col gap-2 rounded-lg bg-muted p-6 text-center">
       {rule?.freeShippingThresholdCents != null && (
-        <p className="text-[22px] font-semibold leading-[1.2] text-foreground">
+        <p className="text-[22px] font-serif font-semibold leading-[1.2] text-foreground">
           Frete grátis a partir de{" "}
           {new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(
             rule.freeShippingThresholdCents / 100,
