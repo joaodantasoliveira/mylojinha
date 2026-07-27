@@ -6,7 +6,7 @@ export function RelatedProducts({ products }: { products: StorefrontProductCard[
 
   return (
     <section className="flex flex-col gap-4">
-      <h2 className="text-[22px] font-semibold leading-[1.2] text-foreground">Produtos relacionados</h2>
+      <h2 className="font-serif text-[22px] font-semibold leading-[1.2] text-foreground">Produtos relacionados</h2>
       <div className="flex snap-x gap-4 overflow-x-auto">
         {products.map((product) => (
           <div key={product.id} className="w-[70%] shrink-0 snap-start sm:w-[45%] lg:w-[22%]">
