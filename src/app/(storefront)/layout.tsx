@@ -3,6 +3,7 @@ import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { getThemeSettings } from "@/server/theme/update-theme";
 import { getActiveFreeShippingThreshold } from "@/server/storefront/shipping";
 import { getPixelSettings } from "@/server/settings/update-pixels";
+import { AnnouncementStrip } from "@/components/storefront/announcement-strip";
 import { Header } from "@/components/storefront/header";
 import { Footer } from "@/components/storefront/footer";
 import { CartDrawer } from "@/components/storefront/cart-drawer";
@@ -38,6 +39,10 @@ export default async function StorefrontLayout({ children }: { children: React.R
         }
         className="flex min-h-screen flex-col bg-background text-foreground"
       >
+        <AnnouncementStrip
+          ctaColor={theme.ctaColor}
+          freeShippingThresholdCents={freeShippingThresholdCents}
+        />
         <Header logoUrl={theme.logoUrl || null} />
         <main className="flex-1">{children}</main>
         <Footer />
