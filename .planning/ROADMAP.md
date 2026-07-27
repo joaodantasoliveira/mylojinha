@@ -94,7 +94,7 @@ Plans:
 Plans:
 - [x] 03.1-01-PLAN.md — Foundation: Fraunces --font-serif token, computed-contrast Announcement Strip, shared PaymentTrustLine
 - [x] 03.1-02-PLAN.md — Home page restyle: portrait product cards + hover-swap, editorial spotlight section, Display serif typography
-- [ ] 03.1-03-PLAN.md — PDP restyle: portrait gallery, Display serif title/price, size-guide modal, trust line
+- [x] 03.1-03-PLAN.md — PDP restyle: portrait gallery, Display serif title/price, size-guide modal, trust line
 - [ ] 03.1-04-PLAN.md — Cart restyle: serif typography, reinforced free-shipping bar, trust line
 
 ### Phase 4: Checkout
@@ -130,4 +130,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | 2. Admin Panel | 10/10 | Complete   | 2026-07-25 |
 | 3. Storefront | 4/4 | Complete   | 2026-07-25 |
 | 4. Checkout | 7/7 | Complete   | 2026-07-25 |
-| 3.1 Storefront Visual Redesign | 2/4 | In Progress|  |
+| 3.1 Storefront Visual Redesign | 3/4 | In Progress|  |
