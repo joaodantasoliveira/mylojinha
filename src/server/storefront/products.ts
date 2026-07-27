@@ -8,6 +8,7 @@ export interface StorefrontProductCard {
   slug: string;
   title: string;
   imageUrl: string | null;
+  secondImageUrl: string | null;
   basePriceCents: number;
   compareAtPriceCents: number | null;
   isOutOfStock: boolean; // true if every variant has stock === 0
@@ -44,6 +45,14 @@ function deriveImageUrl(images: { url: string; sortOrder: number; isCover: boole
   return sorted[0]?.url ?? null;
 }
 
+function deriveSecondImageUrl(images: { url: string; sortOrder: number; isCover: boolean }[]): string | null {
+  if (images.length < 2) return null;
+  const cover = images.find((img) => img.isCover);
+  const sorted = [...images].sort((a, b) => a.sortOrder - b.sortOrder);
+  const rest = cover ? sorted.filter((img) => img !== cover) : sorted.slice(1);
+  return rest[0]?.url ?? null;
+}
+
 function deriveStockFields(variants: { stock: number; lowStockThreshold: number }[]): {
   isOutOfStock: boolean;
   isLowStock: boolean;
@@ -64,6 +73,7 @@ function toCard(product: ProductWithVariantsAndImages): StorefrontProductCard {
     slug: product.slug,
     title: product.title,
     imageUrl: deriveImageUrl(product.images),
+    secondImageUrl: deriveSecondImageUrl(product.images),
     basePriceCents: product.basePriceCents,
     compareAtPriceCents: product.compareAtPriceCents,
     isOutOfStock,
