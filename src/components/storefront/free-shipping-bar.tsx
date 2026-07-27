@@ -21,7 +21,7 @@ export function FreeShippingBar({
           ? "Você ganhou frete grátis!"
           : `Faltam ${formatMoneyBRL(thresholdCents - subtotalCents)} para o frete grátis`}
       </span>
-      <div className="h-2 overflow-hidden rounded-full bg-muted">
+      <div className="h-2.5 overflow-hidden rounded-full bg-muted">
         <div
           className="h-full rounded-full transition-all"
           style={{

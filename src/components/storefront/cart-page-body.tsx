@@ -13,7 +13,7 @@ export function CartPageBody({ freeShippingThresholdCents }: { freeShippingThres
   if (items.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center gap-3 py-24 text-center">
-        <h2 className="text-[22px] font-semibold leading-[1.2] text-foreground">
+        <h2 className="font-serif text-[22px] font-semibold leading-[1.2] text-foreground">
           Seu carrinho está vazio
         </h2>
         <p className="text-base leading-[1.5] text-muted-foreground">
@@ -42,8 +42,8 @@ export function CartPageBody({ freeShippingThresholdCents }: { freeShippingThres
 
       <div className="mt-6 flex flex-col gap-3 rounded-lg border border-border p-4 lg:sticky lg:top-20 lg:mt-0 lg:self-start">
         <div className="flex items-center justify-between">
-          <span className="text-[22px] font-semibold leading-[1.2] text-foreground">Subtotal</span>
-          <span className="text-[22px] font-semibold leading-[1.2] text-foreground">
+          <span className="font-serif text-[22px] font-semibold leading-[1.2] text-foreground">Subtotal</span>
+          <span className="font-serif text-[22px] font-semibold leading-[1.2] text-foreground">
             {formatMoneyBRL(subtotalCents)}
           </span>
         </div>

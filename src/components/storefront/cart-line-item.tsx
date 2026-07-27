@@ -34,7 +34,7 @@ export function CartLineItem({ item }: { item: CartItem }) {
       <div className="flex flex-1 flex-col gap-1">
         <Link
           href={`/produto/${item.slug}`}
-          className="line-clamp-1 text-[22px] font-semibold leading-[1.2] text-foreground"
+          className="line-clamp-1 font-serif text-[22px] font-semibold leading-[1.2] text-foreground"
         >
           {item.title}
         </Link>

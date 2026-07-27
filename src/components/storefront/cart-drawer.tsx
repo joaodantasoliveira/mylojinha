@@ -17,11 +17,11 @@ export function CartDrawer({ freeShippingThresholdCents }: { freeShippingThresho
     <Sheet open={isDrawerOpen} onOpenChange={(open) => !open && closeDrawer()}>
       <SheetContent side="right" className="w-full sm:w-[400px]">
         <div className="flex h-full flex-col p-4">
-          <h2 className="text-[22px] font-semibold leading-[1.2] text-foreground">Carrinho</h2>
+          <h2 className="font-serif text-[22px] font-semibold leading-[1.2] text-foreground">Carrinho</h2>
 
           {items.length === 0 ? (
             <div className="flex flex-1 flex-col items-center justify-center gap-3 text-center">
-              <h3 className="text-[22px] font-semibold leading-[1.2] text-foreground">
+              <h3 className="font-serif text-[22px] font-semibold leading-[1.2] text-foreground">
                 Seu carrinho está vazio
               </h3>
               <p className="text-base leading-[1.5] text-muted-foreground">
@@ -49,8 +49,8 @@ export function CartDrawer({ freeShippingThresholdCents }: { freeShippingThresho
 
               <div className="flex flex-col gap-3 border-t border-border pt-4">
                 <div className="flex items-center justify-between">
-                  <span className="text-[22px] font-semibold leading-[1.2] text-foreground">Subtotal</span>
-                  <span className="text-[22px] font-semibold leading-[1.2] text-foreground">
+                  <span className="font-serif text-[22px] font-semibold leading-[1.2] text-foreground">Subtotal</span>
+                  <span className="font-serif text-[22px] font-semibold leading-[1.2] text-foreground">
                     {formatMoneyBRL(subtotalCents)}
                   </span>
                 </div>
