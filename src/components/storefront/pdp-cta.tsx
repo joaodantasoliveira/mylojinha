@@ -9,6 +9,8 @@ import { VariantSelector, resolveVariant } from "@/components/storefront/variant
 import { StickyCtaBar } from "@/components/storefront/sticky-cta-bar";
 import type { StorefrontProductDetail } from "@/server/storefront/products";
 import { trackAddToCart, trackViewContent } from "@/lib/pixels/pixel-events";
+import SizeGuideModal from "@/components/storefront/size-guide-modal";
+import { PaymentTrustLine } from "@/components/storefront/payment-trust-line";
 
 type Variant = StorefrontProductDetail["variants"][number];
 type Mode = "cart" | "buy-now";
@@ -83,7 +85,7 @@ export function PdpInteractive({ product }: { product: StorefrontProductDetail }
           {formatMoneyBRL(product.compareAtPriceCents)}
         </span>
       )}
-      <span className="text-[32px] font-semibold leading-[1.15] text-[var(--color-cta)]">
+      <span className="text-[40px] lg:text-[56px] font-serif font-semibold leading-[1.05] text-[var(--color-cta)]">
         {formatMoneyBRL(activePriceCents)}
       </span>
     </div>
@@ -92,7 +94,7 @@ export function PdpInteractive({ product }: { product: StorefrontProductDetail }
   if (product.isOutOfStock) {
     return (
       <div ref={contentCtaRef} className="flex flex-col gap-4">
-        <h1 className="text-[32px] font-semibold leading-[1.15] text-foreground">{product.title}</h1>
+        <h1 className="text-[40px] lg:text-[56px] font-serif font-semibold leading-[1.05] text-foreground">{product.title}</h1>
         {priceBlock}
         <button
           type="button"
@@ -108,13 +110,14 @@ export function PdpInteractive({ product }: { product: StorefrontProductDetail }
   return (
     <>
       <div ref={contentCtaRef} className="flex flex-col gap-4">
-        <h1 className="text-[32px] font-semibold leading-[1.15] text-foreground">{product.title}</h1>
+        <h1 className="text-[40px] lg:text-[56px] font-serif font-semibold leading-[1.05] text-foreground">{product.title}</h1>
         {priceBlock}
         <VariantSelector
           variants={product.variants}
           onVariantChange={setSelectedVariant}
           showValidation={attemptedSubmit}
         />
+        <SizeGuideModal />
         <div className="flex flex-col gap-3">
           <button
             type="button"
@@ -131,6 +134,7 @@ export function PdpInteractive({ product }: { product: StorefrontProductDetail }
             Comprar agora
           </button>
         </div>
+        <PaymentTrustLine />
       </div>
 
       <StickyCtaBar
