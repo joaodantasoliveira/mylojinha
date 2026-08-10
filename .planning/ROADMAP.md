@@ -110,11 +110,19 @@ Plans:
   2. `src/components/storefront/themes/{preset}/` exists for all 5 keys with a shared `ThemeComponentSet` TypeScript contract; `premium-minimal/` contains the real, relocated Phase 3.1 components; the other 4 directories re-export `premium-minimal`'s set as a temporary, explicitly-marked placeholder.
   3. A server-side `getActiveThemeComponents()` resolver (not a giant if/else scattered across pages) maps the active preset to its component set for home, PDP, and cart; switching the (currently cosmetic) preset value never touches `listStorefrontProducts`, `getProductBySlug`, the Zustand cart store, checkout handoff, or any Server Action.
   4. `npx tsc --noEmit`, `npx next build`, and the full existing test suite pass cleanly; the default `premium-minimal` preset is verified pixel/behavior-identical to pre-refactor Phase 3.1 (production safety net, since this app is live).
-**Plans**: TBD
+**Plans**: 9 plans
 **UI hint**: yes
 
 Plans:
-- [ ] 03.2-01: TBD
+- [ ] 03.2-01-PLAN.md — Foundation: theme.preset setting + ThemeComponentSet contract + additive data helpers (getActiveBanners, productCount, installment summary, announcement slots)
+- [ ] 03.2-02-PLAN.md — Relocate chrome: Header, Footer, AnnouncementStrip(+client) into themes/premium-minimal/
+- [ ] 03.2-03-PLAN.md — Relocate HomeHero (merges Banner + EditorialSpotlight) into themes/premium-minimal/
+- [ ] 03.2-04-PLAN.md — Relocate ProductCard, ProductGrid, FilterPanel, HomeSections into themes/premium-minimal/
+- [ ] 03.2-05-PLAN.md — Relocate CartDrawer, CartPageBody into themes/premium-minimal/
+- [ ] 03.2-06-PLAN.md — Admin Theme Editor preset picker (5-item radio-card grid)
+- [ ] 03.2-07-PLAN.md — Extract usePdpAddToCart hook + relocate PdpLayout (folds in RelatedProducts) into themes/premium-minimal/
+- [ ] 03.2-08-PLAN.md — Assemble premiumMinimalTheme + 4 placeholder presets + registry + getActiveThemeComponents resolver
+- [ ] 03.2-09-PLAN.md — Page-level cutover (layout/page/produto/carrinho) + delete old files + full verification + human sign-off
 
 ### Phase 3.3: Preset Themes — Boutique Confiança + Editorial de Luxo (INSERTED)
 **Goal**: Two of the four net-new presets (A "Boutique Confiança", B "Editorial de Luxo") are fully designed and wired — the admin can select either one and see a genuinely distinct, fully-functional storefront (home, PDP, cart), not the `premium-minimal` placeholder.
