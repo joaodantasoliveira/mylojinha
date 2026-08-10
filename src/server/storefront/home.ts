@@ -27,13 +27,35 @@ export async function getActiveBanner(): Promise<BannerInput | null> {
 }
 
 export async function listStorefrontCategories(): Promise<
-  { id: string; name: string; slug: string; parentId: string | null }[]
+  { id: string; name: string; slug: string; parentId: string | null; productCount: number }[]
 > {
   const categories = await prisma.category.findMany({
     orderBy: { sortOrder: "asc" },
-    select: { id: true, name: true, slug: true, parentId: true },
+    select: { id: true, name: true, slug: true, parentId: true, _count: { select: { products: true } } },
   });
-  return categories;
+  return categories.map((c) => ({
+    id: c.id,
+    name: c.name,
+    slug: c.slug,
+    parentId: c.parentId,
+    productCount: c._count.products,
+  }));
+}
+
+/**
+ * Additive sibling of getActiveBanner() — returns up to `limit` real,
+ * currently-active banners ordered by sortOrder for presets that need
+ * more than one hero block (Boutique Confiança, Loja Completa). Never
+ * fabricates content: missing slots are simply omitted.
+ * getActiveBanner() itself is untouched — same filter/sort logic, reused.
+ */
+export async function getActiveBanners(limit = 3): Promise<BannerInput[]> {
+  const banners = await getBanners();
+  const now = new Date();
+  return banners
+    .filter((b) => (!b.startsAt || new Date(b.startsAt) <= now) && (!b.endsAt || new Date(b.endsAt) >= now))
+    .sort((a, b) => a.sortOrder - b.sortOrder)
+    .slice(0, limit);
 }
 
 export async function listAvailableSizes(): Promise<string[]> {
