@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sketch 001 — Direções de Tema do Storefront</title>
+<style>
+  /* ===== Sketch toolbar (meta, not part of any theme) ===== */
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+  #sketch-toolbar {
+    position: sticky; top: 0; z-index: 1000;
+    background: #18181b; color: #fff;
+    display: flex; align-items: center; gap: 16px;
+    padding: 10px 16px; font-size: 13px;
+  }
+  #sketch-toolbar strong { font-weight: 600; }
+  #sketch-toolbar .tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+  #sketch-toolbar button {
+    background: transparent; color: #d4d4d8; border: 1px solid #3f3f46;
+    padding: 6px 14px; border-radius: 6px; cursor: pointer; font-size: 13px;
+    font-family: inherit;
+  }
+  #sketch-toolbar button:hover { background: #27272a; color: #fff; }
+  #sketch-toolbar button.active { background: #fff; color: #18181b; border-color: #fff; font-weight: 600; }
+  #sketch-toolbar button.active .star { display: inline; }
+  #sketch-toolbar .star { display: none; color: #f59e0b; margin-left: 4px; }
+  #sketch-toolbar .spacer { flex: 1; }
+  #sketch-toolbar .note { color: #a1a1aa; font-size: 12px; }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* Shared mockup helpers */
+  .ph-img {
+    background: linear-gradient(135deg, var(--ph-a, #ddd), var(--ph-b, #bbb));
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(0,0,0,.35); font-size: 12px; letter-spacing: .05em; text-transform: uppercase;
+    text-align: center; padding: 8px;
+  }
+  .stars { color: #f5a623; font-size: 13px; letter-spacing: 1px; }
+  .stars .muted { color: #ddd; }
+</style>
+</head>
+<body>
+
+<div id="sketch-toolbar">
+  <strong>Sketch 001</strong>
+  <span class="note">Direções de tema do storefront</span>
+  <div class="tabs">
+    <button data-panel="p1" class="active" onclick="showPanel('p1', this)">A. Boutique Confiança <span class="star">★</span></button>
+    <button data-panel="p2" onclick="showPanel('p2', this)">B. Editorial de Luxo <span class="star">★</span></button>
+    <button data-panel="p3" onclick="showPanel('p3', this)">C. Loja Completa (Densa) <span class="star">★</span></button>
+    <button data-panel="p4" onclick="showPanel('p4', this)">D. Streetwear Bold <span class="star">★</span></button>
+    <button data-panel="p5" onclick="showPanel('p5', this)">E. Premium Minimal+ <span class="star">★</span></button>
+  </div>
+  <div class="spacer"></div>
+  <span class="note">Redimensione a janela para testar mobile</span>
+</div>
+
+<!-- ============================================================ -->
+<!-- VARIANT A — Boutique Confiança (closest to the NewNutrition reference structure, reinterpreted for fashion) -->
+<!-- ============================================================ -->
+<div class="panel active" id="p1">
+<style>
+  #p1 { font-family: 'Segoe UI', Roboto, -apple-system, sans-serif; background: #fafafa; color: #1c1c1e; }
+  #p1 a { text-decoration: none; color: inherit; }
+  #p1 .promo-bar { background: #17224d; color: #fff; text-align: center; font-size: 13px; padding: 8px; font-weight: 500; letter-spacing: .02em; }
+  #p1 .promo-bar b { color: #ffd166; }
+  #p1 header.main { background: #fff; border-bottom: 1px solid #eee; padding: 14px 32px; display: flex; align-items: center; gap: 24px; }
+  #p1 .logo { font-size: 22px; font-weight: 800; color: #17224d; letter-spacing: -.02em; }
+  #p1 .logo span { color: #d94f6a; }
+  #p1 .search-box { flex: 1; max-width: 480px; display: flex; }
+  #p1 .search-box input { flex: 1; border: 1px solid #ddd; border-radius: 8px 0 0 8px; padding: 10px 14px; font-size: 14px; }
+  #p1 .search-box button { border: none; background: #17224d; color: #fff; padding: 0 16px; border-radius: 0 8px 8px 0; cursor: pointer; }
+  #p1 .icons { display: flex; gap: 18px; align-items: center; font-size: 13px; color: #444; }
+  #p1 .icon-btn { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; }
+  #p1 .cart-badge { background: #d94f6a; color: #fff; border-radius: 99px; padding: 2px 8px; font-size: 11px; font-weight: 700; }
+  #p1 nav.mega { background: #17224d; padding: 0 32px; display: flex; gap: 28px; }
+  #p1 nav.mega a { color: #fff; font-size: 13px; font-weight: 600; padding: 12px 0; display: inline-block; border-bottom: 2px solid transparent; }
+  #p1 nav.mega a:hover { border-color: #ffd166; }
+  #p1 .trust-row { background: #fff; border-bottom: 1px solid #eee; display: flex; justify-content: center; gap: 40px; padding: 12px; font-size: 12px; color: #555; flex-wrap: wrap; }
+  #p1 .trust-row span { display: flex; align-items: center; gap: 6px; }
+  #p1 .hero { padding: 40px 32px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; }
+  #p1 .hero-main { border-radius: 12px; overflow: hidden; height: 340px; }
+  #p1 .hero-main .ph-img { --ph-a: #17224d; --ph-b: #3a4a8a; height: 100%; color: #fff; font-size: 26px; font-weight: 800; }
+  #p1 .hero-side { display: flex; flex-direction: column; gap: 24px; }
+  #p1 .hero-side .ph-img { border-radius: 12px; height: 158px; --ph-a: #d94f6a; --ph-b: #f2a3b5; color: #fff; font-weight: 700; }
+  #p1 section.grid-section { padding: 8px 32px 48px; }
+  #p1 .section-title { font-size: 20px; font-weight: 800; margin-bottom: 4px; }
+  #p1 .section-sub { font-size: 13px; color: #777; margin-bottom: 20px; }
+  #p1 .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  #p1 .card { background: #fff; border: 1px solid #eee; border-radius: 12px; overflow: hidden; }
+  #p1 .card .ph-img { height: 220px; --ph-a: #eee; --ph-b: #ddd; }
+  #p1 .card .body { padding: 14px; }
+  #p1 .badge { display: inline-block; background: #ffe8b3; color: #8a5a00; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 4px; margin-bottom: 8px; }
+  #p1 .card h4 { font-size: 14px; margin: 4px 0 6px; font-weight: 600; }
+  #p1 .price-old { color: #999; text-decoration: line-through; font-size: 12px; }
+  #p1 .price-new { color: #1c8a4c; font-weight: 800; font-size: 18px; }
+  #p1 .price-note { font-size: 11px; color: #777; }
+  #p1 .buy-btn { margin-top: 10px; width: 100%; background: #17224d; color: #fff; border: none; padding: 10px; border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer; }
+  #p1 .cashback { font-size: 10px; color: #1c8a4c; margin-top: 6px; }
+  #p1 .whatsapp-fab { position: fixed; bottom: 24px; right: 24px; background: #25d366; color: #fff; width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; box-shadow: 0 4px 12px rgba(0,0,0,.2); }
+</style>
+  <div class="promo-bar">🚚 FRETE GRÁTIS acima de <b>R$ 299</b> · Em até <b>6x sem juros</b> · 5% OFF no Pix</div>
+  <header class="main">
+    <div class="logo">MINHA<span>LOJA</span></div>
+    <div class="search-box"><input placeholder="Buscar vestidos, calças, acessórios..."><button>🔍</button></div>
+    <div class="icons">
+      <div class="icon-btn">👤<span>Entrar</span></div>
+      <div class="icon-btn">♡<span>Favoritos</span></div>
+      <div class="icon-btn">🛒<span class="cart-badge">2</span></div>
+    </div>
+  </header>
+  <nav class="mega">
+    <a href="#">NOVIDADES</a><a href="#">VESTIDOS</a><a href="#">CALÇAS</a><a href="#">BLUSAS</a><a href="#">CALÇADOS</a><a href="#">ACESSÓRIOS</a><a href="#">OUTLET</a>
+  </nav>
+  <div class="trust-row">
+    <span>🔒 Compra 100% segura</span>
+    <span>↩️ Troca grátis em 30 dias</span>
+    <span>⭐ 4.8/5 · +12.400 avaliações</span>
+    <span>💳 Pix, cartão e boleto</span>
+  </div>
+  <section class="hero">
+    <div class="hero-main ph-img">COLEÇÃO INVERNO 2026<br>até 40% OFF</div>
+    <div class="hero-side">
+      <div class="ph-img">Lançamentos</div>
+      <div class="ph-img">Frete Grátis Hoje</div>
+    </div>
+  </section>
+  <section class="grid-section">
+    <div class="section-title">Mais vendidos</div>
+    <div class="section-sub">Escolhidos pelas nossas clientes</div>
+    <div class="product-grid">
+      <div class="card"><div class="ph-img">Vestido Midi</div><div class="body">
+        <span class="badge">-20%</span>
+        <div class="stars">★★★★★ <span style="color:#999;font-size:11px">(48)</span></div>
+        <h4>Vestido Midi Alfaiataria</h4>
+        <div class="price-old">R$ 249,90</div>
+        <div class="price-new">R$ 199,90</div>
+        <div class="price-note">no Pix · ou 3x sem juros</div>
+        <button class="buy-btn">COMPRAR</button>
+        <div class="cashback">↺ Ganhe R$ 8,00 de cashback</div>
+      </div></div>
+      <div class="card"><div class="ph-img">Blazer Oversized</div><div class="body">
+        <span class="badge">-15%</span>
+        <div class="stars">★★★★★ <span style="color:#999;font-size:11px">(112)</span></div>
+        <h4>Blazer Oversized Premium</h4>
+        <div class="price-old">R$ 359,90</div>
+        <div class="price-new">R$ 305,90</div>
+        <div class="price-note">no Pix · ou 4x sem juros</div>
+        <button class="buy-btn">COMPRAR</button>
+        <div class="cashback">↺ Ganhe R$ 12,00 de cashback</div>
+      </div></div>
+      <div class="card"><div class="ph-img">Calça Wide Leg</div><div class="body">
+        <div class="stars">★★★★☆ <span style="color:#999;font-size:11px">(31)</span></div>
+        <h4>Calça Wide Leg Alfaiataria</h4>
+        <div class="price-new">R$ 179,90</div>
+        <div class="price-note">no Pix · ou 3x sem juros</div>
+        <button class="buy-btn">COMPRAR</button>
+        <div class="cashback">↺ Ganhe R$ 7,00 de cashback</div>
+      </div></div>
+      <div class="card"><div class="ph-img">Bota Couro</div><div class="body">
+        <span class="badge">ÚLTIMAS UNID.</span>
+        <div class="stars">★★★★★ <span style="color:#999;font-size:11px">(89)</span></div>
+        <h4>Bota de Couro Cano Curto</h4>
+        <div class="price-new">R$ 429,90</div>
+        <div class="price-note">no Pix · ou 6x sem juros</div>
+        <button class="buy-btn">COMPRAR</button>
+        <div class="cashback">↺ Ganhe R$ 17,00 de cashback</div>
+      </div></div>
+    </div>
+  </section>
+  <div class="whatsapp-fab">💬</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- VARIANT B — Editorial de Luxo (quiet luxury, gallery-like, cinematic) -->
+<!-- ============================================================ -->
+<div class="panel" id="p2">
+<style>
+  #p2 { font-family: Georgia, 'Times New Roman', serif; background: #f7f5f2; color: #1a1a1a; }
+  #p2 a { text-decoration: none; color: inherit; }
+  #p2 .top-strip { text-align: center; font-size: 11px; letter-spacing: .15em; text-transform: uppercase; padding: 10px; color: #6b6b6b; border-bottom: 1px solid #e5e2dc; background: #fff; }
+  #p2 header.main { background: #fff; padding: 28px 48px 20px; text-align: center; border-bottom: 1px solid #e5e2dc; }
+  #p2 .logo { font-size: 30px; letter-spacing: .3em; font-weight: 400; }
+  #p2 nav.mega { display: flex; justify-content: center; gap: 40px; padding: 16px 0; background: #fff; border-bottom: 1px solid #e5e2dc; }
+  #p2 nav.mega a { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #444; }
+  #p2 .util-icons { position: absolute; top: 28px; right: 48px; display: flex; gap: 20px; font-size: 13px; color: #444; }
+  #p2 header.main { position: relative; }
+  #p2 .hero { position: relative; height: 560px; }
+  #p2 .hero .ph-img { height: 100%; --ph-a: #2b2b28; --ph-b: #55524a; color: #efe9df; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; }
+  #p2 .hero-caption { position: absolute; left: 48px; bottom: 48px; color: #fff; max-width: 420px; }
+  #p2 .hero-caption h1 { font-size: 40px; font-weight: 400; margin: 0 0 12px; letter-spacing: .01em; }
+  #p2 .hero-caption p { font-size: 14px; opacity: .85; margin: 0 0 20px; line-height: 1.6; }
+  #p2 .hero-caption button { background: transparent; border: 1px solid #fff; color: #fff; padding: 12px 28px; font-size: 11px; letter-spacing: .15em; text-transform: uppercase; cursor: pointer; }
+  #p2 .editorial-row { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin: 2px 0; }
+  #p2 .editorial-row .ph-img { height: 380px; --ph-a: #e9e4da; --ph-b: #d8d2c4; color: rgba(0,0,0,.3); }
+  #p2 section.grid-section { padding: 80px 48px; max-width: 1100px; margin: 0 auto; }
+  #p2 .section-title { text-align: center; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; margin-bottom: 48px; color: #444; }
+  #p2 .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px; }
+  #p2 .card .ph-img { height: 320px; --ph-a: #efece6; --ph-b: #ddd7ca; margin-bottom: 16px; color: rgba(0,0,0,.25); }
+  #p2 .card h4 { font-size: 13px; font-weight: 400; margin: 0 0 6px; letter-spacing: .02em; }
+  #p2 .card .price { font-size: 13px; color: #555; }
+  #p2 .stars { display: none; }
+  #p2 .footer-note { text-align: center; padding: 40px; font-size: 11px; letter-spacing: .1em; color: #999; text-transform: uppercase; border-top: 1px solid #e5e2dc; }
+</style>
+  <div class="top-strip">Frete grátis para todo o Brasil em compras selecionadas</div>
+  <header class="main">
+    <div class="logo">MINHA LOJA</div>
+    <div class="util-icons"><span>Buscar</span><span>Conta</span><span>Sacola (1)</span></div>
+  </header>
+  <nav class="mega"><a href="#">Novidades</a><a href="#">Vestidos</a><a href="#">Alfaiataria</a><a href="#">Acessórios</a><a href="#">Editorial</a><a href="#">A Marca</a></nav>
+  <section class="hero">
+    <div class="ph-img">FOTOGRAFIA EDITORIAL — COLEÇÃO OUTONO</div>
+    <div class="hero-caption">
+      <h1>Uma nova temporada de silhuetas atemporais</h1>
+      <p>Peças pensadas para durar — cortes precisos, tecidos nobres, produção consciente.</p>
+      <button>Ver coleção</button>
+    </div>
+  </section>
+  <div class="editorial-row">
+    <div class="ph-img">Look 01 — Alfaiataria</div>
+    <div class="ph-img">Look 02 — Seda</div>
+  </div>
+  <section class="grid-section">
+    <div class="section-title">Seleção da temporada</div>
+    <div class="product-grid">
+      <div class="card"><div class="ph-img">Vestido de Seda</div><h4>Vestido Longo em Seda</h4><div class="price">R$ 890,00</div></div>
+      <div class="card"><div class="ph-img">Blazer Alfaiataria</div><h4>Blazer Estruturado</h4><div class="price">R$ 1.240,00</div></div>
+      <div class="card"><div class="ph-img">Calça Reta</div><h4>Calça de Alfaiataria</h4><div class="price">R$ 690,00</div></div>
+      <div class="card"><div class="ph-img">Sapato Couro</div><h4>Scarpin em Couro Legítimo</h4><div class="price">R$ 780,00</div></div>
+    </div>
+  </section>
+  <div class="footer-note">Pagamento seguro · Devolução em até 30 dias · Atendimento personalizado</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- VARIANT C — Loja Completa / Densa (department-store feel, maximum perceived scale/credibility) -->
+<!-- ============================================================ -->
+<div class="panel" id="p3">
+<style>
+  #p3 { font-family: Arial, Helvetica, sans-serif; background: #f0f1f3; color: #222; font-size: 13px; }
+  #p3 a { text-decoration: none; color: inherit; }
+  #p3 .top-bar { background: #222; color: #ccc; font-size: 11px; padding: 5px 24px; display: flex; justify-content: space-between; }
+  #p3 .top-bar a { color: #ccc; margin-right: 16px; }
+  #p3 header.main { background: #fff; padding: 12px 24px; display: flex; align-items: center; gap: 20px; border-bottom: 3px solid #c0122f; }
+  #p3 .logo { font-size: 24px; font-weight: 900; color: #c0122f; }
+  #p3 .search-box { flex: 1; display: flex; }
+  #p3 .search-box input { flex: 1; border: 2px solid #c0122f; padding: 9px 12px; font-size: 13px; }
+  #p3 .search-box button { background: #c0122f; color: #fff; border: none; padding: 0 18px; font-weight: 700; cursor: pointer; }
+  #p3 .icons { display: flex; gap: 16px; font-size: 11px; text-align: center; color: #333; }
+  #p3 nav.mega { background: #c0122f; padding: 0 24px; display: flex; gap: 0; }
+  #p3 nav.mega a { color: #fff; font-size: 12px; font-weight: 700; padding: 11px 16px; display: inline-block; }
+  #p3 nav.mega a:hover { background: #9c0e26; }
+  #p3 .deal-ribbon { background: #ffde59; color: #7a3b00; text-align: center; padding: 7px; font-size: 12px; font-weight: 700; }
+  #p3 .layout { display: grid; grid-template-columns: 200px 1fr; gap: 12px; padding: 12px 24px; }
+  #p3 .sidebar { background: #fff; border: 1px solid #ddd; padding: 14px; }
+  #p3 .sidebar h5 { font-size: 12px; text-transform: uppercase; margin: 0 0 10px; border-bottom: 2px solid #c0122f; padding-bottom: 6px; }
+  #p3 .sidebar a { display: block; padding: 5px 0; font-size: 12px; color: #333; }
+  #p3 .hero-strip { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+  #p3 .hero-strip .ph-img { height: 180px; --ph-a: #c0122f; --ph-b: #7a0d1f; color: #fff; font-weight: 800; font-size: 15px; }
+  #p3 .hero-strip .ph-img.b { --ph-a: #2b2b2b; --ph-b: #555; }
+  #p3 .section-title { font-size: 15px; font-weight: 800; background: #fff; border-left: 5px solid #c0122f; padding: 8px 12px; margin: 12px 0 10px; }
+  #p3 .product-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  #p3 .card { background: #fff; border: 1px solid #ddd; padding: 8px; }
+  #p3 .card .ph-img { height: 140px; --ph-a: #eee; --ph-b: #ddd; margin-bottom: 6px; }
+  #p3 .badge { background: #c0122f; color: #fff; font-size: 10px; font-weight: 800; padding: 2px 6px; display: inline-block; margin-bottom: 4px; }
+  #p3 .card h4 { font-size: 11.5px; margin: 4px 0; font-weight: 400; height: 30px; overflow: hidden; }
+  #p3 .price-old { color: #888; text-decoration: line-through; font-size: 10px; }
+  #p3 .price-new { color: #c0122f; font-weight: 900; font-size: 16px; }
+  #p3 .price-note { font-size: 10px; color: #1c8a4c; font-weight: 700; }
+  #p3 .installments { font-size: 10px; color: #555; }
+  #p3 .buy-btn { margin-top: 6px; width: 100%; background: #2b2b2b; color: #fff; border: none; padding: 7px; font-weight: 700; font-size: 11px; cursor: pointer; }
+  #p3 .trust-strip { display: flex; justify-content: space-around; background: #fff; border: 1px solid #ddd; padding: 10px; margin-top: 14px; font-size: 11px; }
+</style>
+  <div class="top-bar"><div><a href="#">Rastrear pedido</a><a href="#">Trabalhe conosco</a><a href="#">Seja franqueado</a></div><div>Central de Atendimento: 0800 123 4567</div></div>
+  <header class="main">
+    <div class="logo">MINHA LOJA</div>
+    <div class="search-box"><input placeholder="O que você procura?"><button>BUSCAR</button></div>
+    <div class="icons">
+      <div>📍<br>Minha loja</div>
+      <div>👤<br>Entrar</div>
+      <div>🛒<br>Sacola (2)</div>
+    </div>
+  </header>
+  <nav class="mega"><a href="#">TODOS OS DEPARTAMENTOS ▾</a><a href="#">FEMININO</a><a href="#">MASCULINO</a><a href="#">INFANTIL</a><a href="#">CALÇADOS</a><a href="#">ACESSÓRIOS</a><a href="#">MARCAS</a><a href="#">OUTLET -70%</a></nav>
+  <div class="deal-ribbon">⚡ OFERTAS RELÂMPAGO — TERMINA EM 04:22:18 ⚡ · Frete grátis acima de R$199 · Retire em 2h</div>
+  <div class="layout">
+    <aside class="sidebar">
+      <h5>Categorias</h5>
+      <a href="#">Vestidos (128)</a><a href="#">Calças (94)</a><a href="#">Blusas (211)</a><a href="#">Casacos (66)</a><a href="#">Calçados (140)</a><a href="#">Bolsas (58)</a><a href="#">Acessórios (302)</a>
+      <h5 style="margin-top:16px">Filtrar por</h5>
+      <a href="#">☐ Tamanho P</a><a href="#">☐ Tamanho M</a><a href="#">☐ Tamanho G</a><a href="#">☐ Até R$100</a><a href="#">☐ R$100–300</a>
+    </aside>
+    <main>
+      <div class="hero-strip">
+        <div class="ph-img">MEGA LIQUIDAÇÃO DE INVERNO — ATÉ 60% OFF</div>
+        <div class="ph-img b">Novidades</div>
+        <div class="ph-img b">App: cupom 15%</div>
+      </div>
+      <div class="section-title">MAIS VENDIDOS DA SEMANA</div>
+      <div class="product-grid">
+        <div class="card"><div class="ph-img">Vestido</div><span class="badge">-30%</span><h4>Vestido Midi Estampado Floral</h4><div class="price-old">R$199,90</div><div class="price-new">R$139,90</div><div class="price-note">5% OFF NO PIX</div><div class="installments">ou 4x de R$34,98</div><button class="buy-btn">COMPRAR</button></div>
+        <div class="card"><div class="ph-img">Calça</div><span class="badge">-20%</span><h4>Calça Jeans Cintura Alta</h4><div class="price-old">R$159,90</div><div class="price-new">R$127,90</div><div class="price-note">5% OFF NO PIX</div><div class="installments">ou 3x de R$42,63</div><button class="buy-btn">COMPRAR</button></div>
+        <div class="card"><div class="ph-img">Blusa</div><h4>Blusa de Tricô Básica</h4><div class="price-new">R$89,90</div><div class="price-note">5% OFF NO PIX</div><div class="installments">ou 2x de R$44,95</div><button class="buy-btn">COMPRAR</button></div>
+        <div class="card"><div class="ph-img">Jaqueta</div><span class="badge">ÚLTIMAS PEÇAS</span><h4>Jaqueta Corta-Vento</h4><div class="price-new">R$219,90</div><div class="price-note">5% OFF NO PIX</div><div class="installments">ou 5x de R$43,98</div><button class="buy-btn">COMPRAR</button></div>
+        <div class="card"><div class="ph-img">Tênis</div><span class="badge">-15%</span><h4>Tênis Casual Feminino</h4><div class="price-old">R$249,90</div><div class="price-new">R$212,90</div><div class="price-note">5% OFF NO PIX</div><div class="installments">ou 4x de R$53,23</div><button class="buy-btn">COMPRAR</button></div>
+      </div>
+      <div class="trust-strip">
+        <span>🔒 Site Blindado</span><span>🚚 Entrega em todo Brasil</span><span>↩️ Troca fácil</span><span>⭐ 4.7 · Reclame Aqui</span><span>💳 Todas as bandeiras</span>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- VARIANT D — Streetwear Bold (energetic, big type, color-blocked, video-first) -->
+<!-- ============================================================ -->
+<div class="panel" id="p4">
+<style>
+  #p4 { font-family: 'Arial Black', Impact, sans-serif; background: #0a0a0a; color: #fff; }
+  #p4 a { text-decoration: none; color: inherit; }
+  #p4 .marquee { background: #d7ff00; color: #0a0a0a; padding: 8px 0; font-size: 12px; font-weight: 900; text-transform: uppercase; letter-spacing: .05em; overflow: hidden; white-space: nowrap; }
+  #p4 .marquee span { display: inline-block; padding-right: 40px; }
+  #p4 header.main { padding: 18px 32px; display: flex; align-items: center; gap: 24px; border-bottom: 2px solid #262626; }
+  #p4 .logo { font-size: 24px; font-weight: 900; letter-spacing: -.02em; }
+  #p4 .logo span { color: #d7ff00; }
+  #p4 nav.mega { display: flex; gap: 24px; flex: 1; }
+  #p4 nav.mega a { font-size: 13px; font-weight: 800; text-transform: uppercase; color: #ccc; }
+  #p4 nav.mega a:hover { color: #d7ff00; }
+  #p4 .icons { display: flex; gap: 18px; font-size: 18px; }
+  #p4 .hero { position: relative; height: 480px; display: flex; align-items: flex-end; padding: 40px; }
+  #p4 .hero .ph-img { position: absolute; inset: 0; --ph-a: #1a1a1a; --ph-b: #333; color: #444; font-size: 13px; }
+  #p4 .hero-content { position: relative; z-index: 2; }
+  #p4 .hero-content h1 { font-size: 64px; margin: 0; line-height: .92; text-transform: uppercase; }
+  #p4 .hero-content h1 .accent { color: #d7ff00; }
+  #p4 .hero-content button { margin-top: 20px; background: #d7ff00; color: #0a0a0a; border: none; padding: 14px 32px; font-weight: 900; font-size: 14px; text-transform: uppercase; cursor: pointer; }
+  #p4 .drop-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
+  #p4 .drop-strip .ph-img { height: 260px; --ph-a: #1c1c1c; --ph-b: #2e2e2e; color: #666; font-weight: 700; }
+  #p4 .drop-strip .tag { position: relative; }
+  #p4 .drop-strip .tag::after { content: attr(data-label); position: absolute; bottom: 16px; left: 16px; z-index: 2; font-size: 20px; font-weight: 900; color: #fff; text-transform: uppercase; }
+  #p4 section.grid-section { padding: 48px 32px; }
+  #p4 .section-title { font-size: 32px; font-weight: 900; text-transform: uppercase; margin-bottom: 4px; }
+  #p4 .section-title .accent { color: #d7ff00; }
+  #p4 .section-sub { color: #999; font-size: 13px; margin-bottom: 24px; text-transform: uppercase; letter-spacing: .05em; }
+  #p4 .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  #p4 .card { background: #141414; border: 1px solid #262626; }
+  #p4 .card .ph-img { height: 240px; --ph-a: #1c1c1c; --ph-b: #2b2b2b; color: #555; }
+  #p4 .card .body { padding: 14px; }
+  #p4 .badge { background: #d7ff00; color: #0a0a0a; font-size: 10px; font-weight: 900; padding: 3px 8px; display: inline-block; margin-bottom: 8px; text-transform: uppercase; }
+  #p4 .badge.low-stock { background: #ff3b30; color: #fff; }
+  #p4 .card h4 { font-size: 14px; margin: 4px 0 8px; text-transform: uppercase; font-weight: 800; }
+  #p4 .stars { color: #d7ff00; }
+  #p4 .price-new { font-size: 20px; font-weight: 900; }
+  #p4 .buy-btn { margin-top: 12px; width: 100%; background: #fff; color: #0a0a0a; border: none; padding: 11px; font-weight: 900; font-size: 13px; text-transform: uppercase; cursor: pointer; }
+</style>
+  <div class="marquee"><span>🔥 NOVO DROP TODA SEXTA &nbsp; · &nbsp; FRETE GRÁTIS BRASIL &nbsp; · &nbsp; COMUNIDADE +200K &nbsp; · &nbsp; 🔥 NOVO DROP TODA SEXTA &nbsp; · &nbsp; FRETE GRÁTIS BRASIL</span></div>
+  <header class="main">
+    <div class="logo">MINHA<span>LOJA</span></div>
+    <nav class="mega"><a href="#">DROPS</a><a href="#">MASCULINO</a><a href="#">FEMININO</a><a href="#">ACESSÓRIOS</a><a href="#">SALE</a></nav>
+    <div class="icons">🔍 👤 🛒</div>
+  </header>
+  <section class="hero">
+    <div class="ph-img">VÍDEO DE CAMPANHA — LOOP</div>
+    <div class="hero-content">
+      <h1>NOVA<br>COLEÇÃO<br><span class="accent">DROP 04</span></h1>
+      <button>VER DROP →</button>
+    </div>
+  </section>
+  <div class="drop-strip">
+    <div class="ph-img tag" data-label="Moletons"></div>
+    <div class="ph-img tag" data-label="Bonés"></div>
+    <div class="ph-img tag" data-label="Acessórios"></div>
+  </div>
+  <section class="grid-section">
+    <div class="section-title">MAIS <span class="accent">HYPADOS</span></div>
+    <div class="section-sub">O que a galera tá comprando agora</div>
+    <div class="product-grid">
+      <div class="card"><div class="ph-img">Moletom</div><div class="body">
+        <span class="badge low-stock">RESTAM 3</span>
+        <div class="stars">★★★★★</div>
+        <h4>Moletom Oversized Drop04</h4>
+        <div class="price-new">R$ 249,90</div>
+        <button class="buy-btn">COMPRAR</button>
+      </div></div>
+      <div class="card"><div class="ph-img">Calça Cargo</div><div class="body">
+        <span class="badge">NOVO</span>
+        <div class="stars">★★★★★</div>
+        <h4>Calça Cargo Tática</h4>
+        <div class="price-new">R$ 289,90</div>
+        <button class="buy-btn">COMPRAR</button>
+      </div></div>
+      <div class="card"><div class="ph-img">Boné</div><div class="body">
+        <div class="stars">★★★★☆</div>
+        <h4>Boné Trucker Bordado</h4>
+        <div class="price-new">R$ 99,90</div>
+        <button class="buy-btn">COMPRAR</button>
+      </div></div>
+      <div class="card"><div class="ph-img">Jaqueta</div><div class="body">
+        <span class="badge low-stock">RESTAM 5</span>
+        <div class="stars">★★★★★</div>
+        <h4>Jaqueta Bomber Reflect</h4>
+        <div class="price-new">R$ 349,90</div>
+        <button class="buy-btn">COMPRAR</button>
+      </div></div>
+    </div>
+  </section>
+</div>
+
+<!-- ============================================================ -->
+<!-- VARIANT E — Premium Minimal+ (evolved version of the current 3.1 theme: keeps the clean serif/editorial DNA but adds the conversion infrastructure that was missing) -->
+<!-- ============================================================ -->
+<div class="panel" id="p5">
+<style>
+  #p5 { font-family: 'Segoe UI', system-ui, sans-serif; background: #fff; color: #1a1a1a; }
+  #p5 a { text-decoration: none; color: inherit; }
+  #p5 .promo-bar { background: #1a1a1a; color: #fff; text-align: center; font-size: 12px; padding: 9px; letter-spacing: .03em; }
+  #p5 .promo-bar b { color: #c9a15a; }
+  #p5 header.main { padding: 18px 40px; display: flex; align-items: center; gap: 28px; border-bottom: 1px solid #eee; }
+  #p5 .logo { font-family: Georgia, serif; font-size: 22px; letter-spacing: .04em; font-weight: 400; }
+  #p5 .search-box { flex: 1; max-width: 440px; }
+  #p5 .search-box input { width: 100%; border: 1px solid #ddd; border-radius: 24px; padding: 9px 16px; font-size: 13px; }
+  #p5 .icons { display: flex; gap: 20px; font-size: 13px; color: #444; align-items: center; }
+  #p5 .cart-badge { background: #1a1a1a; color: #fff; border-radius: 99px; padding: 1px 7px; font-size: 10px; margin-left: 4px; }
+  #p5 nav.mega { padding: 0 40px 14px; display: flex; gap: 28px; }
+  #p5 nav.mega a { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #444; font-weight: 600; }
+  #p5 .trust-row { background: #faf9f7; border-top: 1px solid #eee; border-bottom: 1px solid #eee; display: flex; justify-content: center; gap: 36px; padding: 10px; font-size: 11.5px; color: #666; }
+  #p5 .hero { padding: 48px 40px 0; }
+  #p5 .hero .ph-img { height: 420px; border-radius: 4px; --ph-a: #ede8e0; --ph-b: #cfc7b8; color: rgba(0,0,0,.35); font-family: Georgia, serif; font-size: 15px; }
+  #p5 .hero-caption { text-align: center; margin-top: -110px; position: relative; z-index: 2; color: #fff; }
+  #p5 .hero-caption h1 { font-family: Georgia, serif; font-size: 36px; font-weight: 400; margin: 0 0 8px; }
+  #p5 .hero-caption button { background: #fff; color: #1a1a1a; border: none; padding: 12px 26px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; border-radius: 2px; margin-top: 10px; }
+  #p5 section.grid-section { padding: 56px 40px; max-width: 1200px; margin: 0 auto; }
+  #p5 .section-title { font-family: Georgia, serif; font-size: 24px; font-weight: 400; margin-bottom: 4px; }
+  #p5 .section-sub { font-size: 13px; color: #888; margin-bottom: 28px; }
+  #p5 .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  #p5 .card .ph-img { height: 280px; border-radius: 4px; --ph-a: #f2efe9; --ph-b: #ddd6c9; margin-bottom: 12px; color: rgba(0,0,0,.25); }
+  #p5 .card h4 { font-size: 13.5px; margin: 0 0 4px; font-weight: 500; }
+  #p5 .stars { font-size: 11px; }
+  #p5 .price-row { display: flex; align-items: baseline; gap: 8px; margin-top: 4px; }
+  #p5 .price-old { color: #999; text-decoration: line-through; font-size: 12px; }
+  #p5 .price-new { font-weight: 700; font-size: 16px; }
+  #p5 .price-note { font-size: 10.5px; color: #999; }
+  #p5 .card .buy-btn { margin-top: 10px; width: 100%; background: transparent; border: 1px solid #1a1a1a; padding: 9px; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; cursor: pointer; }
+  #p5 .card:hover .buy-btn { background: #1a1a1a; color: #fff; }
+  #p5 .sticky-bar { position: sticky; bottom: 0; background: #fff; border-top: 1px solid #eee; display: none; }
+</style>
+  <div class="promo-bar">Frete grátis acima de <b>R$299</b> · 5% OFF no Pix · Troca grátis em 30 dias</div>
+  <header class="main">
+    <div class="logo">Minha Loja</div>
+    <div class="search-box"><input placeholder="Buscar produtos"></div>
+    <div class="icons"><span>Conta</span><span>Favoritos</span><span>Sacola<span class="cart-badge">2</span></span></div>
+  </header>
+  <nav class="mega"><a href="#">Novidades</a><a href="#">Vestidos</a><a href="#">Calças</a><a href="#">Blusas</a><a href="#">Calçados</a><a href="#">Acessórios</a><a href="#">Outlet</a></nav>
+  <div class="trust-row"><span>🔒 Pagamento seguro</span><span>⭐ 4.8 · +12.400 avaliações verificadas</span><span>↩️ Troca grátis em 30 dias</span><span>🚚 Rastreio em tempo real</span></div>
+  <section class="hero">
+    <div class="ph-img">FOTOGRAFIA DE CAMPANHA</div>
+    <div class="hero-caption">
+      <h1>Coleção Inverno 2026</h1>
+      <button>Ver coleção</button>
+    </div>
+  </section>
+  <section class="grid-section">
+    <div class="section-title">Mais vendidos da semana</div>
+    <div class="section-sub">Avaliados por mais de 12.000 clientes</div>
+    <div class="product-grid">
+      <div class="card"><div class="ph-img">Vestido Midi</div>
+        <div class="stars">★★★★★ (48)</div>
+        <h4>Vestido Midi Alfaiataria</h4>
+        <div class="price-row"><span class="price-old">R$249,90</span><span class="price-new">R$199,90</span></div>
+        <div class="price-note">no Pix · ou 3x sem juros</div>
+        <button class="buy-btn">Adicionar à sacola</button>
+      </div>
+      <div class="card"><div class="ph-img">Blazer</div>
+        <div class="stars">★★★★★ (112)</div>
+        <h4>Blazer Oversized Premium</h4>
+        <div class="price-row"><span class="price-new">R$305,90</span></div>
+        <div class="price-note">no Pix · ou 4x sem juros</div>
+        <button class="buy-btn">Adicionar à sacola</button>
+      </div>
+      <div class="card"><div class="ph-img">Calça</div>
+        <div class="stars">★★★★☆ (31)</div>
+        <h4>Calça Wide Leg</h4>
+        <div class="price-row"><span class="price-new">R$179,90</span></div>
+        <div class="price-note">no Pix · ou 3x sem juros</div>
+        <button class="buy-btn">Adicionar à sacola</button>
+      </div>
+      <div class="card"><div class="ph-img">Bota</div>
+        <div class="stars">★★★★★ (89)</div>
+        <h4>Bota de Couro Cano Curto</h4>
+        <div class="price-row"><span class="price-new">R$429,90</span></div>
+        <div class="price-note">no Pix · ou 6x sem juros</div>
+        <button class="buy-btn">Adicionar à sacola</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  function showPanel(id, btn) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.querySelectorAll('#sketch-toolbar button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    window.scrollTo(0, 0);
+  }
+</script>
+
+</body>
+</html>
