@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: completed
-stopped_at: Completed 03.1-04-PLAN.md
-last_updated: "2026-07-27T19:21:02.260Z"
-last_activity: 2026-07-27
+status: executing
+stopped_at: Completed 03.2-01-PLAN.md
+last_updated: "2026-08-10T22:15:43.486Z"
+last_activity: 2026-08-10
 progress:
-  total_phases: 5
+  total_phases: 8
   completed_phases: 5
-  total_plans: 28
-  completed_plans: 28
-  percent: 100
+  total_plans: 37
+  completed_plans: 29
+  percent: 63
 ---
 
 # Project State
@@ -21,15 +21,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-07-24)
 
 **Core value:** O dono da loja consegue cadastrar produtos e configurar a aparência da loja sem tocar em código, e o cliente consegue completar uma compra do zero até o pagamento (Pix ou cartão) dentro do próprio site, sem fricção.
-**Current focus:** Phase 3.1 (Storefront Visual Redesign) — COMPLETE (4 of 4 plans). All phases of milestone v1.0 now complete.
+**Current focus:** Phase 03.2 — Multi-Theme Storefront System
 
 ## Current Position
 
-Phase: 03.1 (Storefront Visual Redesign) — COMPLETE (4 of 4 plans)
-Status: Wave 1 (foundation) complete; 03.1-02 (Home restyle) complete; 03.1-03 (PDP: portrait gallery, serif Display typography, size-guide modal, trust line) complete; 03.1-04 (Cart: serif typography, reinforced free-shipping bar, trust line near checkout CTA) complete. Milestone v1.0 fully complete — 5/5 phases, 28/28 plans.
-Last activity: 2026-07-27
+Phase: 03.2 (Multi-Theme Storefront System) — EXECUTING
+Plan: 2 of 9
+Status: Ready to execute
+Last activity: 2026-08-10
 
-Progress: [██████████] 100%
+Progress: [████████░░] 78%
 
 ## Performance Metrics
 
@@ -79,6 +80,7 @@ Progress: [██████████] 100%
 | Phase 03.1 P02 | 9min | 3 tasks | 7 files |
 | Phase 03.1 P03 | 12min | 3 tasks | 4 files |
 | Phase 03.1 P04 | 20min | 2 tasks | 5 files |
+| Phase 03.2 P01 | 25min | 2 tasks | 8 files |
 
 ## Accumulated Context
 
@@ -140,6 +142,7 @@ Recent decisions affecting current work:
 - [Phase 03.1-02]: deriveSecondImageUrl filters the cover image by object reference (matching deriveImageUrl's own no-isCover-fallback selection logic) rather than by id, keeping the two helpers symmetric
 - [Phase 03.1-03]: SizeGuideModal uses a default export (as the plan literally specified), coexisting with PaymentTrustLine's named-export convention from 03.1-01 — both styles now used, matched per source file
 - [Phase 03.1-04]: No deviations — plan executed exactly as written; consumed the existing named-export PaymentTrustLine from 03.1-01 in both cart-drawer.tsx and cart-page-body.tsx, completing Phase 3.1 (Storefront Visual Redesign) and milestone v1.0 (5/5 phases, 28/28 plans)
+- [Phase 03.2-01]: theme-form.tsx zodResolver cast to Resolver<ThemeInput> to bridge a type-level-only divergence from themeSchema's new preset field using z.enum().default() (Rule 3 - blocking issue, no runtime behavior change)
 
 ### Pending Todos
 
@@ -160,6 +163,6 @@ Items acknowledged and carried forward from previous milestone close:
 
 ## Session Continuity
 
-Last session: 2026-07-27T19:21:02.075Z
-Stopped at: Completed 03.1-04-PLAN.md — Phase 3.1 fully complete
+Last session: 2026-08-10T22:15:43.438Z
+Stopped at: Completed 03.2-01-PLAN.md
 Resume file: None

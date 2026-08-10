@@ -114,7 +114,7 @@ Plans:
 **UI hint**: yes
 
 Plans:
-- [ ] 03.2-01-PLAN.md — Foundation: theme.preset setting + ThemeComponentSet contract + additive data helpers (getActiveBanners, productCount, installment summary, announcement slots)
+- [x] 03.2-01-PLAN.md — Foundation: theme.preset setting + ThemeComponentSet contract + additive data helpers (getActiveBanners, productCount, installment summary, announcement slots)
 - [ ] 03.2-02-PLAN.md — Relocate chrome: Header, Footer, AnnouncementStrip(+client) into themes/premium-minimal/
 - [ ] 03.2-03-PLAN.md — Relocate HomeHero (merges Banner + EditorialSpotlight) into themes/premium-minimal/
 - [ ] 03.2-04-PLAN.md — Relocate ProductCard, ProductGrid, FilterPanel, HomeSections into themes/premium-minimal/
