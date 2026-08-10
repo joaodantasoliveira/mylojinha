@@ -7,6 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
 import Image from "next/image";
 import { themeSchema, THEME_FONT_OPTIONS, type ThemeInput } from "@/lib/validations/theme";
+import { THEME_PRESET_OPTIONS, type ThemePreset } from "@/lib/theme-preset";
 import { updateTheme } from "@/server/theme/update-theme";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -21,6 +22,42 @@ const FONT_LABELS: Record<(typeof THEME_FONT_OPTIONS)[number], string> = {
   geist: "Geist",
   inter: "Inter",
   roboto: "Roboto",
+};
+
+const PRESET_LABELS: Record<
+  ThemePreset,
+  { name: string; description: string; dominant: string; secondary: string }
+> = {
+  "premium-minimal": {
+    name: "Premium Minimal+",
+    description: "Editorial, minimalista, tipografia serifada — o visual atual da loja",
+    dominant: "#ffffff",
+    secondary: "#f4f4f5",
+  },
+  "boutique-confianca": {
+    name: "Boutique Confiança",
+    description: "Loja completa, menu com categorias, selo de confiança logo no topo",
+    dominant: "#fafafa",
+    secondary: "#151a34",
+  },
+  "editorial-luxo": {
+    name: "Editorial de Luxo",
+    description: "Silencioso, sofisticado, fotografia em destaque, sem selos",
+    dominant: "#f7f5f2",
+    secondary: "#eee9e0",
+  },
+  "loja-completa": {
+    name: "Loja Completa",
+    description: "Denso, com sidebar de categorias, estilo grande varejista",
+    dominant: "#f0f1f3",
+    secondary: "#ffffff",
+  },
+  "streetwear-bold": {
+    name: "Streetwear Bold",
+    description: "Enérgico, tipografia grande, tema escuro",
+    dominant: "#0a0a0a",
+    secondary: "#141414",
+  },
 };
 
 async function uploadThemeAsset(file: File): Promise<string> {
@@ -75,6 +112,7 @@ export function ThemeForm({ initialValues }: ThemeFormProps) {
   const fontFamily = watch("fontFamily");
   const logoUrl = watch("logoUrl");
   const faviconUrl = watch("faviconUrl");
+  const preset = watch("preset");
 
   async function onSubmit(data: ThemeInput) {
     setIsSubmitting(true);
@@ -204,6 +242,47 @@ export function ThemeForm({ initialValues }: ThemeFormProps) {
               <span className="text-[12px] text-destructive">{errors.fontFamily.message}</span>
             )}
           </div>
+        </div>
+
+        <div className="flex flex-col gap-2">
+          <Label>Tema visual</Label>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {THEME_PRESET_OPTIONS.map((option) => {
+              const meta = PRESET_LABELS[option];
+              const isSelected = preset === option;
+              return (
+                <button
+                  key={option}
+                  type="button"
+                  onClick={() => setValue("preset", option, { shouldDirty: true })}
+                  aria-pressed={isSelected}
+                  className={`flex flex-col gap-2 rounded-lg border p-3 text-left ${
+                    isSelected ? "border-[#2563eb] ring-1 ring-[#2563eb]" : "border-input"
+                  }`}
+                >
+                  <div className="flex gap-1">
+                    <span
+                      className="h-5 w-5 rounded-full border border-input"
+                      style={{ backgroundColor: meta.dominant }}
+                    />
+                    <span
+                      className="h-5 w-5 rounded-full border border-input"
+                      style={{ backgroundColor: meta.secondary }}
+                    />
+                    <span
+                      className="h-5 w-5 rounded-full border border-input"
+                      style={{ backgroundColor: ctaColor || "#f97316" }}
+                    />
+                  </div>
+                  <span className="text-[14px] font-semibold text-foreground">{meta.name}</span>
+                  <span className="text-[12px] text-muted-foreground">{meta.description}</span>
+                </button>
+              );
+            })}
+          </div>
+          {errors.preset && (
+            <span className="text-[12px] text-destructive">{errors.preset.message}</span>
+          )}
         </div>
 
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
