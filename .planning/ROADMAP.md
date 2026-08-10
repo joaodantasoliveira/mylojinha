@@ -16,6 +16,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 2: Admin Panel** - Dono da loja manages products, catalog, theme/appearance, orders, customers, coupons, shipping, pixels, and dashboard metrics — all without touching code. (completed 2026-07-25)
 - [x] **Phase 3: Storefront** - Customer browses a fast, mobile-first store (home, PDP, cart) fully driven by admin-configured data. (completed 2026-07-25)
 - [x] **Phase 3.1: Storefront Visual Redesign** (INSERTED) - Restyle the storefront (built with a generic placeholder look before the niche was defined) into a distinctive, credible, high-converting fashion/apparel visual identity, without touching data-fetching/business logic that already works. (completed 2026-07-27)
+- [ ] **Phase 3.2: Multi-Theme Storefront System** (INSERTED) - Turn the single Phase 3.1 look into 5 selectable, fully-functional storefront themes (distinct structure/typography/density per theme, runtime brand color from THEME-01 applies inside every theme), with an admin-side theme picker in the Theme Editor and a server-side component-resolution mechanism that swaps presentation without touching any data-fetching/business logic.
 - [x] **Phase 4: Checkout** - Customer completes a purchase end-to-end (Pix/card) through an own, gateway-agnostic checkout with correct order/payment state. (completed 2026-07-25)
 
 ## Phase Details
@@ -96,6 +97,22 @@ Plans:
 - [x] 03.1-02-PLAN.md — Home page restyle: portrait product cards + hover-swap, editorial spotlight section, Display serif typography
 - [x] 03.1-03-PLAN.md — PDP restyle: portrait gallery, Display serif title/price, size-guide modal, trust line
 - [x] 03.1-04-PLAN.md — Cart restyle: serif typography, reinforced free-shipping bar, trust line
+
+### Phase 3.2: Multi-Theme Storefront System (INSERTED)
+**Goal**: The store owner can pick, from the admin Theme Editor, one of 5 fully distinct, fully-functional storefront themes — each with its own layout structure/density/typography personality but all respecting the admin's configured brand color (THEME-01) — and the storefront renders that theme end-to-end (home, PDP, cart) with zero change to data-fetching or business logic.
+**Depends on**: Phase 3.1 (evolves the current single theme into one of the 5 presets), Phase 2 (Theme Editor gets a new preset picker control)
+**Requirements**: None new — this is a presentation-layer capability upgrade of HOME-01, HOME-02, PDP-01, PDP-02, PDP-03, CART-01, CART-02, CRO-01, THEME-01 (adds a `theme.preset` store_settings key alongside the existing color/font keys; no new Prisma schema needed since StoreSetting is already a flexible key-value table)
+**Trigger**: User decision (2026-07-27) — after seeing 5 sketch-mode theme mockups (`.planning/sketches/001-storefront-theme-directions/`), user wants all 5 to be real, selectable, production themes rather than picking just one.
+**Success Criteria** (what must be TRUE):
+  1. A `theme.preset` value in `store_settings` selects among 5 presets (Boutique Confiança, Editorial de Luxo, Loja Completa, Streetwear Bold, Premium Minimal+); the admin Theme Editor has a visual picker for it, saved the same way other THEME-01 fields are (no redeploy).
+  2. Each preset has its own header/nav/hero/product-card/PDP-layout/cart-layout structure (distinct typography, density, chrome — not just recolored variants of one layout), while every preset reads `--color-primary`/`--color-secondary`/`--color-cta` from the SAME runtime store_settings mechanism — no preset hardcodes a brand hex.
+  3. A server-side component-resolution mechanism (not a giant if/else scattered across pages) maps the active preset to the right component set for home, PDP, and cart; switching presets never touches `listStorefrontProducts`, `getProductBySlug`, the Zustand cart store, checkout handoff, or any Server Action.
+  4. `npx tsc --noEmit`, `npx next build`, and the full existing test suite pass cleanly for all 5 presets; no regression in Phase 3/3.1/4 functionality under any preset.
+**Plans**: TBD
+**UI hint**: yes
+
+Plans:
+- [ ] 03.2-01: TBD
 
 ### Phase 4: Checkout
 **Goal**: A customer can complete a purchase end-to-end (identification through payment confirmation) inside the site, with order and payment state always kept correct and automatically in sync — built on a payment abstraction that can accept a real gateway later without a rewrite.
