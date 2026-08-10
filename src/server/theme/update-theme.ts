@@ -4,6 +4,7 @@ import { getAdminSession } from "@/server/auth/session";
 import { getStoreSettings } from "@/server/settings/get-settings";
 import { updateStoreSettings } from "@/server/settings/update-settings";
 import { themeSchema, THEME_FONT_OPTIONS, type ThemeInput } from "@/lib/validations/theme";
+import { THEME_PRESET_OPTIONS, DEFAULT_THEME_PRESET, type ThemePreset } from "@/lib/theme-preset";
 
 function normalizeFontFamily(value: unknown): ThemeInput["fontFamily"] {
   if (typeof value === "string") {
@@ -12,6 +13,14 @@ function normalizeFontFamily(value: unknown): ThemeInput["fontFamily"] {
     if (match) return match;
   }
   return "geist";
+}
+
+function normalizePreset(value: unknown): ThemePreset {
+  if (typeof value === "string") {
+    const match = THEME_PRESET_OPTIONS.find((option) => option === value);
+    if (match) return match;
+  }
+  return DEFAULT_THEME_PRESET;
 }
 
 /**
@@ -28,6 +37,7 @@ export async function getThemeSettings(): Promise<ThemeInput> {
     fontFamily: normalizeFontFamily(settings["theme.fontFamily"]),
     logoUrl: (settings["theme.logoUrl"] as string | undefined) ?? "",
     faviconUrl: (settings["theme.faviconUrl"] as string | undefined) ?? "",
+    preset: normalizePreset(settings["theme.preset"]),
   };
 }
 
@@ -52,5 +62,6 @@ export async function updateTheme(input: ThemeInput) {
     "theme.fontFamily": data.fontFamily,
     "theme.logoUrl": data.logoUrl ?? "",
     "theme.faviconUrl": data.faviconUrl ?? "",
+    "theme.preset": data.preset,
   });
 }

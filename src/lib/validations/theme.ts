@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { THEME_PRESET_OPTIONS, DEFAULT_THEME_PRESET } from "@/lib/theme-preset";
 
 /**
  * Fixed, build-time-resolvable font list — next/font requires font imports
@@ -26,6 +27,7 @@ export const themeSchema = z.object({
   }),
   logoUrl: z.union([z.literal(""), z.string().url()]).optional(),
   faviconUrl: z.union([z.literal(""), z.string().url()]).optional(),
+  preset: z.enum(THEME_PRESET_OPTIONS).default(DEFAULT_THEME_PRESET),
 });
 
 export type ThemeInput = z.infer<typeof themeSchema>;

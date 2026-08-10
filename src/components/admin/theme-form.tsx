@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { useForm } from "react-hook-form";
+import { useForm, type Resolver } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
 import Image from "next/image";
@@ -61,7 +61,11 @@ export function ThemeForm({ initialValues }: ThemeFormProps) {
     setValue,
     formState: { errors },
   } = useForm<ThemeInput>({
-    resolver: zodResolver(themeSchema),
+    // zod's `.default()` on `preset` (added for theme.preset, Phase 3.2) makes zodResolver's
+    // inferred input type diverge from ThemeInput's required-output shape — a known
+    // react-hook-form/zod type-level quirk (issue only, not a runtime behavior change), safe
+    // to bridge with an explicit cast since parse always yields a required `preset`.
+    resolver: zodResolver(themeSchema) as Resolver<ThemeInput>,
     defaultValues: initialValues,
   });
 
