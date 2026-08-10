@@ -118,7 +118,7 @@ Plans:
 - [x] 03.2-02-PLAN.md — Relocate chrome: Header, Footer, AnnouncementStrip(+client) into themes/premium-minimal/
 - [x] 03.2-03-PLAN.md — Relocate HomeHero (merges Banner + EditorialSpotlight) into themes/premium-minimal/
 - [x] 03.2-04-PLAN.md — Relocate ProductCard, ProductGrid, FilterPanel, HomeSections into themes/premium-minimal/
-- [ ] 03.2-05-PLAN.md — Relocate CartDrawer, CartPageBody into themes/premium-minimal/
+- [x] 03.2-05-PLAN.md — Relocate CartDrawer, CartPageBody into themes/premium-minimal/
 - [ ] 03.2-06-PLAN.md — Admin Theme Editor preset picker (5-item radio-card grid)
 - [ ] 03.2-07-PLAN.md — Extract usePdpAddToCart hook + relocate PdpLayout (folds in RelatedProducts) into themes/premium-minimal/
 - [ ] 03.2-08-PLAN.md — Assemble premiumMinimalTheme + 4 placeholder presets + registry + getActiveThemeComponents resolver
