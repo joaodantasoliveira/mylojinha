@@ -16,7 +16,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 2: Admin Panel** - Dono da loja manages products, catalog, theme/appearance, orders, customers, coupons, shipping, pixels, and dashboard metrics — all without touching code. (completed 2026-07-25)
 - [x] **Phase 3: Storefront** - Customer browses a fast, mobile-first store (home, PDP, cart) fully driven by admin-configured data. (completed 2026-07-25)
 - [x] **Phase 3.1: Storefront Visual Redesign** (INSERTED) - Restyle the storefront (built with a generic placeholder look before the niche was defined) into a distinctive, credible, high-converting fashion/apparel visual identity, without touching data-fetching/business logic that already works. (completed 2026-07-27)
-- [ ] **Phase 3.2: Multi-Theme Foundation** (INSERTED) - theme.preset setting, component-resolution registry/contract, admin picker, current storefront relocated into the `premium-minimal` preset with zero behavior change (other 4 preset keys placeholder to premium-minimal until 3.3/3.4).
+- [x] **Phase 3.2: Multi-Theme Foundation** (INSERTED) - theme.preset setting, component-resolution registry/contract, admin picker, current storefront relocated into the `premium-minimal` preset with zero behavior change (other 4 preset keys placeholder to premium-minimal until 3.3/3.4). (completed 2026-08-11)
 - [ ] **Phase 3.3: Preset Themes — Boutique Confiança + Editorial de Luxo** (INSERTED) - Two of the four net-new presets fully designed and wired (home/PDP/cart).
 - [ ] **Phase 3.4: Preset Themes — Loja Completa + Streetwear Bold + Final Verification** (INSERTED) - Remaining two presets fully designed and wired, plus end-to-end verification that all 5 presets work and switch correctly.
 - [x] **Phase 4: Checkout** - Customer completes a purchase end-to-end (Pix/card) through an own, gateway-agnostic checkout with correct order/payment state. (completed 2026-07-25)
@@ -122,7 +122,7 @@ Plans:
 - [x] 03.2-06-PLAN.md — Admin Theme Editor preset picker (5-item radio-card grid)
 - [x] 03.2-07-PLAN.md — Extract usePdpAddToCart hook + relocate PdpLayout (folds in RelatedProducts) into themes/premium-minimal/
 - [x] 03.2-08-PLAN.md — Assemble premiumMinimalTheme + 4 placeholder presets + registry + getActiveThemeComponents resolver
-- [ ] 03.2-09-PLAN.md — Page-level cutover (layout/page/produto/carrinho) + delete old files + full verification + human sign-off
+- [x] 03.2-09-PLAN.md — Page-level cutover (layout/page/produto/carrinho) + delete old files + full verification + human sign-off
 
 ### Phase 3.3: Preset Themes — Boutique Confiança + Editorial de Luxo (INSERTED)
 **Goal**: Two of the four net-new presets (A "Boutique Confiança", B "Editorial de Luxo") are fully designed and wired — the admin can select either one and see a genuinely distinct, fully-functional storefront (home, PDP, cart), not the `premium-minimal` placeholder.
