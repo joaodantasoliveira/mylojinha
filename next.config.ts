@@ -13,7 +13,12 @@ function r2RemotePatterns() {
 
 const nextConfig: NextConfig = {
   images: {
-    remotePatterns: r2RemotePatterns(),
+    remotePatterns: [
+      ...r2RemotePatterns(),
+      // Phase 1 seed data uses placehold.co placeholder images until real
+      // product photos are uploaded via the admin's R2 upload flow.
+      { protocol: "https", hostname: "placehold.co" },
+    ],
     formats: ["image/avif", "image/webp"],
   },
 };
