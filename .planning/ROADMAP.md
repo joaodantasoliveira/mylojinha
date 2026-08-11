@@ -121,7 +121,7 @@ Plans:
 - [x] 03.2-05-PLAN.md — Relocate CartDrawer, CartPageBody into themes/premium-minimal/
 - [x] 03.2-06-PLAN.md — Admin Theme Editor preset picker (5-item radio-card grid)
 - [x] 03.2-07-PLAN.md — Extract usePdpAddToCart hook + relocate PdpLayout (folds in RelatedProducts) into themes/premium-minimal/
-- [ ] 03.2-08-PLAN.md — Assemble premiumMinimalTheme + 4 placeholder presets + registry + getActiveThemeComponents resolver
+- [x] 03.2-08-PLAN.md — Assemble premiumMinimalTheme + 4 placeholder presets + registry + getActiveThemeComponents resolver
 - [ ] 03.2-09-PLAN.md — Page-level cutover (layout/page/produto/carrinho) + delete old files + full verification + human sign-off
 
 ### Phase 3.3: Preset Themes — Boutique Confiança + Editorial de Luxo (INSERTED)
