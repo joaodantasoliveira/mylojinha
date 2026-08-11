@@ -1,17 +1,13 @@
 import {
-  getActiveBanner,
+  getActiveBanners,
   listStorefrontCategories,
   listAvailableSizes,
   getHomeSectionsData,
 } from "@/server/storefront/home";
 import { getHomeLayout } from "@/server/theme/home-layout";
 import { listStorefrontProducts, type ListStorefrontProductsParams } from "@/server/storefront/products";
-import { Banner } from "@/components/storefront/banner";
-import { ProductGrid } from "@/components/storefront/product-grid";
-import { FilterSheet } from "@/components/storefront/filter-sheet";
 import { SortDropdown } from "@/components/storefront/sort-dropdown";
-import { HomeSections } from "@/components/storefront/home-sections";
-import { EditorialSpotlight } from "@/components/storefront/editorial-spotlight";
+import { getActiveThemeComponents } from "@/server/theme/get-active-theme-components";
 
 function toCents(value: string | undefined): number | undefined {
   if (!value) return undefined;
@@ -45,8 +41,10 @@ export default async function HomePage({
   const maxPriceCents = toCents(maxPrice);
   const sortParam = toSort(sort);
 
-  const [banner, categories, sizes, products, sections] = await Promise.all([
-    getActiveBanner(),
+  const theme = await getActiveThemeComponents();
+
+  const [banners, categories, sizes, products, sections] = await Promise.all([
+    getActiveBanners(3),
     listStorefrontCategories(),
     listAvailableSizes(),
     listStorefrontProducts({
@@ -67,24 +65,22 @@ export default async function HomePage({
 
   return (
     <div className="flex flex-col">
-      <Banner banner={banner} />
-
-      <EditorialSpotlight section={spotlightSection} />
+      <theme.HomeHero banners={banners} spotlightSection={spotlightSection} />
 
       <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-6 px-4 py-6 lg:flex-row lg:gap-8 lg:px-8">
-        <FilterSheet categories={categories} sizes={sizes} />
+        <theme.FilterPanel categories={categories} sizes={sizes} />
 
         <div className="flex flex-1 flex-col gap-4">
           <div className="sticky top-16 z-10 flex items-center justify-end gap-4 bg-background py-2">
             <SortDropdown />
           </div>
 
-          <ProductGrid products={products} />
+          <theme.ProductGrid products={products} />
         </div>
       </div>
 
       <div className="mx-auto w-full max-w-[1280px] px-4 lg:px-8">
-        <HomeSections sections={remainingSections} />
+        <theme.HomeSections sections={remainingSections} />
       </div>
     </div>
   );

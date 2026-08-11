@@ -3,10 +3,8 @@ import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { getThemeSettings } from "@/server/theme/update-theme";
 import { getActiveFreeShippingThreshold } from "@/server/storefront/shipping";
 import { getPixelSettings } from "@/server/settings/update-pixels";
-import { AnnouncementStrip } from "@/components/storefront/announcement-strip";
-import { Header } from "@/components/storefront/header";
-import { Footer } from "@/components/storefront/footer";
-import { CartDrawer } from "@/components/storefront/cart-drawer";
+import { getActiveThemeComponents } from "@/server/theme/get-active-theme-components";
+import { buildAnnouncementSlots } from "@/lib/announcement-slots";
 import { Toaster } from "@/components/ui/sonner";
 import { PixelScripts } from "@/components/pixels/pixel-scripts";
 import { PageViewTracker } from "@/components/pixels/page-view-tracker";
@@ -21,11 +19,13 @@ const FONT_VAR_MAP = {
 } as const;
 
 export default async function StorefrontLayout({ children }: { children: React.ReactNode }) {
-  const [theme, freeShippingThresholdCents, pixels] = await Promise.all([
+  const [theme, freeShippingThresholdCents, pixels, themeComponents] = await Promise.all([
     getThemeSettings(),
     getActiveFreeShippingThreshold(),
     getPixelSettings(),
+    getActiveThemeComponents(),
   ]);
+  const slots = buildAnnouncementSlots(freeShippingThresholdCents);
   return (
     <NuqsAdapter>
       <div
@@ -39,14 +39,11 @@ export default async function StorefrontLayout({ children }: { children: React.R
         }
         className="flex min-h-screen flex-col bg-background text-foreground"
       >
-        <AnnouncementStrip
-          ctaColor={theme.ctaColor}
-          freeShippingThresholdCents={freeShippingThresholdCents}
-        />
-        <Header logoUrl={theme.logoUrl || null} />
+        <themeComponents.AnnouncementStrip slots={slots} />
+        <themeComponents.Header logoUrl={theme.logoUrl || null} />
         <main className="flex-1">{children}</main>
-        <Footer />
-        <CartDrawer freeShippingThresholdCents={freeShippingThresholdCents} />
+        <themeComponents.Footer />
+        <themeComponents.CartDrawer freeShippingThresholdCents={freeShippingThresholdCents} />
         <Toaster />
         <PixelScripts
           metaPixelId={pixels.metaPixelId}
